@@ -45,7 +45,7 @@ Cada grupo da tela aceita **uma** opção. Os pares abaixo confundem e valem con
 
 - Time: 0–49. Pesos no entendimento tático: complexidade do time 0,6, do jogador 0,3, instruções de adversário 0,1.
 - Jogador: até 4 com role e instruções individuais. Uma role de custo 3 (ex.: `F9`, `FR`, `PWB`, `ACB`, `BBP`, `DDM`) deixa espaço para no máximo uma instrução barata.
-- Cada técnico tem uma faixa de custo das instruções de time abaixo. Casca é o mais barato de propósito (simples, aprende rápido); Keller é o mais caro (pressão alta custa).
+- Cada técnico tem uma faixa de custo das instruções de time abaixo. Casca é o mais barato de propósito na tática-base (simples, aprende rápido); Keller é o mais caro (pressão alta custa).
 
 ### 0.5 Tweaks (ordens de beira de campo)
 
@@ -337,11 +337,11 @@ As táticas dele já vêm no máximo de pressão e velocidade (`vertigem` com tu
 
 ## 4. LUIZ "CASCA" FERREIRA
 
-**Identidade:** pragmático, disciplinado, tradicional. **Um único sistema: 4-4-2.** Direto, sólido, cruzamento pro centroavante. Valoriza experiência, força aérea e disciplina acima do talento individual.
+**Identidade:** pragmático, disciplinado, tradicional. **Um único sistema: 4-4-2.** Objetivo, sólido, cruzamento pro centroavante — mas o time sobe junto: a bola passa pelo meio e o ataque não pode ser só a dupla (revisão de 30/11/2026, depois de jogos com menos de 30% de posse). Valoriza experiência, força aérea e disciplina acima do talento individual.
 
 **Atributos mais valorizados:** Cabeceio · Impulsão · Trabalho de Equipe · Concentração *(5º: Posicionamento)*. No motor, cabeceios disputados e decisivos saem de Posicionamento + Impulsão, e cabeceio ganho de Cabeceio + Força + Impulsão (`stat_attributes.json`).
 
-**Mentality:** casa **balanced** · piso **defensive** (só nos últimos 10, segurando) · teto **positive**. Nunca attacking.
+**Mentality:** casa **balanced**, **positive** contra time menor · piso **defensive** (só nos últimos 10, segurando) · teto **positive**. Nunca attacking.
 
 **Regra de ouro:** **ele não troca de sistema.** É 4-4-2 **com bola e sem bola**. O que muda entre os estados de jogo são **roles + mentality + instruções**. Trocar pra 4-3-3 no minuto 60 seria trair o personagem.
 
@@ -352,6 +352,7 @@ As táticas dele já vêm no máximo de pressão e velocidade (`vertigem` com tu
 | **Com bola** | `4-4-2` reto (dois MC) · `4-4-2 2DM` |
 | **Sem bola** | As mesmas. A dupla central fica na mesma linha com e sem bola |
 
+- **4-4-2 reto** é a forma-base: com a dupla no DM o ataque fica sem ninguém no meio. O 2DM é pra segurar vantagem.
 - **4-4-2 reto** (dupla no MC): roles centrais `CM`, `MP`, `WCM`, `CHM` com bola; `CM`, `SCM`, `PRCM`, `WCCM` sem bola.
 - **4-4-2 2DM** (o preset do jogo, dupla no DM): `DM`, `DLP`, `BBM`, `HB` com bola; `DM`, `SDM`, `PRDM`, `WCDM` sem bola. Mais protegido, menos chegada na área.
 
@@ -359,25 +360,27 @@ As táticas dele já vêm no máximo de pressão e velocidade (`vertigem` com tu
 
 | Zona | Preferidas (IP/OOP) | Variantes | Fora do perfil |
 |---|---|---|---|
-| **GK** | `GK/GK` (1+1) · `NNGK/LHGK` (0+0) | `GK/LHGK` | `BPGK`, `SWK` |
-| **DC** | `NNCB/SCB` (0+1) + `CB/CCB` (1+1): o casca-grossa sai no atacante, o outro cobre | `CB/CB` (1+0) | `BPCB` como padrão · `ACB` (3) |
-| **DL/DR** | `FB/HFB` (0+1) · `FB/FB` (0+0) | `WB/FB` (0+0), perseguindo | `IFB`, `IWB`, `PWB` |
-| **MC** (reto) | `CM/SCM` (0+1) + `CM/CM` (0+0) | `WCM/WCCM` (1+2), o "carrilero" · `MP/SCM` (2+1) | `AP`, `CHM` como padrão |
-| **DM** (2DM) | `DM/SDM` (0+1) + `BBM/DM` (1+0) | `DLP/SDM` (1+1) | `BBP`, `DDM` |
-| **ML/MR** | `WM/TWM` (0+1) · `W/TWM` (0+1), o ponta que cruza | `WM/WOWM` (0+1), perseguindo | `IW`, `PW` (cortar pra dentro não é o jogo dele) |
-| **ST** | `TF/CF` (1+0) + `CHF/CF` (1+0) | `TF/COCF` (1+1) · `PO/CF` (1+0) · `DLF/TCF` (2+1), segurando | `F9`, `FR` |
+| **GK** | `GK/GK` (1+1) | `GK/LHGK`, segurando | `BPGK`, `SWK` · `NNGK` (dá chutão) |
+| **DC** | `CB/SCB` (1+1) + `CB/CCB` (1+1): um sai no atacante, o outro cobre | `CB/CB` (1+0) · `NNCB/SCB` (0+1), **só segurando** | `NNCB` na base (se livra da bola) · `BPCB` como padrão · `ACB` (3) |
+| **DL/DR** | `FB/HFB` (0+1) · `WB/FB` (0+0), um lado na base e os dois perseguindo | `FB/FB` (0+0) | `IFB`, `IWB`, `PWB` |
+| **MC** (reto) | `MP/SCM` (2+1), que fica, + `CHM/CM` (1+0), que chega | `CM/SCM` (0+1) + `CM/CM` (0+0) · `WCM/WCCM` (1+2), o "carrilero" | `AP` |
+| **DM** (2DM) | `DLP/SDM` (1+1) + `DM/SDM` (0+1), segurando | `BBM/DM` (1+0) | `BBP`, `DDM` |
+| **ML/MR** | `W/TWM` (0+1), o ponta que cruza, dos dois lados | `WM/TWM` (0+1), segurando | `IW`, `PW` (cortar pra dentro não é o jogo dele) · `WOWM` (não recompõe) |
+| **ST** | `TF/CF` (1+0) + `DLF/TCF` (2+1) em positive · + `CHF/CF` (1+0) em balanced | `PO/CF` (1+0), perseguindo · `TF/COCF` (1+1), segurando | `F9`, `FR` |
 
-**Pares de ataque:** sempre um `TF` (alvo de bola longa e cruzamento) + um que ataca espaço (`CHF` ou `PO`). Dois alvos não. Exceção: segurando vantagem, o segundo vira `DLF/TCF`, que recua pra prender a bola e acompanhar o volante (4.5).
+**Pares de ataque:** sempre um `TF`. O parceiro muda com a postura: `DLF/TCF`, que recua e liga o meio, contra time menor (positive) e segurando; `CHF`, que ataca o espaço, em balanced; `PO` perseguindo. Dois alvos não. Quem chega de trás é o `CHM` e os pontas.
 
 ### 4.3 Instruções-base
 
 | Fase | Instruções | Custo |
 |---|---|---|
-| **Com bola** | Passing Directness: More Direct (1) · Build-up Strategy: Bypass Press (0) · Attacking Width: Wider (1) · Progress Through: Both Flanks (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Creative Freedom: More Disciplined (3) · Attacking Transition: Counter-Attack (2) · Goal Kicks: Long (1) · GK Distribution Target: Target Forward (1) | 12 |
-| **Sem bola** | Line of Engagement: Mid Block (1) · Trigger Press: Less Often (1) · Defensive Transition: Regroup (1) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 5 |
-| **Total** | | **17** |
+| **Com bola** | Pass Reception: Pass to Feet (1) · Attacking Width: Wider (1) · Progress Through: Both Flanks (1) · Supporting Runs: overlap do lado do `WB` (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Goal Kicks: Short (1) · GK Distribution Target: Centre-Backs (1) | 8 |
+| **Sem bola** | Line of Engagement: Mid Block (1) · Defensive Line: Higher (2) · Pressing Trap: Trap Outside (0) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) · em balanced, Defensive Transition: Regroup (1) | 5 ou 6 |
+| **Total** | | **13 ou 14** |
 
-**Instruções de jogador típicas:** meias abertos com Cross To: Target Man (2) e Cross From: Deep (1) quando o lateral não passa · `TF` com Dribbling: Hold Up Ball (1).
+**Nunca de novo na base:** Bypass Press, More Direct, Goal Kicks: Long, GK no Target Forward, Counter-Attack e Trigger Press: Less Often (a bola vai, volta e ninguém a recupera).
+
+**Instruções de jogador típicas:** meias abertos com Cross To: Target Man (2) · `TF` com Dribbling: Hold Up Ball (1) · `MP` com Positioning: Hold Position (1).
 
 ### 4.4 O buraco entre as linhas
 
@@ -391,12 +394,12 @@ O 4-4-2 tem duas linhas paralelas e **ninguém mora** entre a zaga e o meio. Um 
 ### 4.5 Ajuste por estado de jogo
 
 - **Perseguindo placar (rolo compressor)**
-  - Roles: laterais `WB/FB`; um meia aberto `W/WOWM`; ST2 `CHF` → `PO`.
-  - Instruções: Attacking Width: Much Wider (2), Tempo: Higher (1), Patience: Hit Early Crosses (1), Supporting Runs: Overlap Both Flanks (1), Shots From Distance: Encourage (1), Defensive Line: Higher (2), Trigger Press: Less Often → Standard, Defensive Transition: Counter-Press (3).
+  - Roles: os dois laterais `WB/FB`; ST2 → `PO` (ou `CHF`).
+  - Instruções: Attacking Width: Much Wider (2), Tempo: Higher (1), Supporting Runs: Overlap Both Flanks (1), Patience: Hit Early Crosses (1), Defensive Transition: Counter-Press (3). Trigger Press no padrão; sem Shots From Distance: Encourage.
   - Mentality: **positive** (teto).
 - **Segurando vantagem (ferrolho)**
-  - Roles: ST2 `DLF/TCF`; meias `WM/TWM`; os dois MC sem bola `SCM`.
-  - Instruções: Attacking Width: Narrower (1), Tempo: Lower (1), Time Wasting: More Often, Attacking Transition: Hold Shape (1), GK Distribution Speed: Slow Pace Down (1), Line of Engagement: Low Block (0), Defensive Line: Lower (1), Defensive Line Behaviour: Drop Off More (1), Trigger Press: Less Often mantido.
+  - Roles: ST2 `DLF/TCF`; meias `WM/TWM`; dupla no DM, `DLP/SDM` + `DM/SDM`; um zagueiro `NNCB/SCB`.
+  - Instruções: Attacking Width: Narrower (1), Tempo: Lower (1), Creative Freedom: More Disciplined (3), Attacking Transition: Hold Shape (1), GK Distribution Speed: Slow Pace Down (1), Line of Engagement: Low Block (0), Defensive Line: Lower (1), Defensive Line Behaviour: Drop Off More (1), Trigger Press: Less Often (1), Defensive Transition: Regroup (1). Sem Goal Kicks: Short nem GK Target. Time Wasting: More Often só nos últimos 10 (opcional).
   - Aqui a linha desce **junto com o bloco inteiro** (Low Block). O que a seção 4.4 proíbe é baixar só a linha com o bloco no meio: aí as linhas se separam e o buraco abre.
   - Mentality: **cautious**; **defensive** nos últimos 10.
 - **Sofrendo entre as linhas:** aplicar a seção 4.4 antes de mexer em mentality.
@@ -407,12 +410,13 @@ Como ele não troca sistema, os tweaks são a ferramenta principal dele durante 
 
 | Situação | Tweak | Por quê |
 |---|---|---|
-| **Assinatura:** contra time mais técnico, ou quando o jogo está "bonito" demais pro adversário | **Get Physical** | Choque e segunda bola: é o 4-4-2 dele (a bola parada a tática já tem). Desliga se um zagueiro/volante levar amarelo |
+| **Assinatura:** contra time mais técnico, ou quando o jogo está "bonito" demais pro adversário | **Get Physical** | Choque e segunda bola: é o 4-4-2 dele. Desliga se um zagueiro/volante levar amarelo |
 | Adversário dominando a bola e criando, mesmo com o Get Physical | **Disrupt** | Pragmatismo: quebra o ritmo de quem joga melhor |
 | Adversário fechado por dentro, com a `muralha`, e os cruzamentos não saem | **Exploit the Width** | Só se Wider + Both Flanks ainda não resolverem. No `trator` é redundante (Much Wider) |
-| Perdendo ou empatando quando precisa ganhar, no `trator`, e o tempo do time ainda está baixo | **Play with More Urgency** | O `trator` já tem Tempo Higher e Hit Early Crosses: só se não bastar |
+| Adversário em bloco baixo, `muralha` forçando | **Play with More Patience** | Roda a bola até chegar gente na área |
+| Perdendo ou empatando quando precisa ganhar, no `trator`, e o tempo do time ainda está baixo | **Play with More Urgency** | O `trator` já tem Tempo Higher: só se não bastar |
 | Perdendo nos acréscimos, escanteio/falta perto da área | **Goalkeeper Up for Set Pieces** | O jogo aéreo é a arma dele; desliga no lance seguinte |
-| Vencendo, com o `cadeado`, adversário começando a rodar a bola na entrada da área | **Disrupt** | O `cadeado` já tem Tempo Lower, Time Wasting e Low Block: Take a Breather seria redundante |
+| Vencendo, com o `cadeado`, adversário começando a rodar a bola na entrada da área | **Disrupt** | O `cadeado` já tem Tempo Lower e Low Block: Take a Breather seria redundante |
 | Vencendo por um gol depois dos 85' | **Shut Up Shop** no lugar do Disrupt | Exceção ao piso, dentro da janela em que ele já usa defensive (últimos 10) |
 | Time cansado no `cadeado` | **Take a Breather** no lugar do Disrupt | Só por cansaço, não como regra |
 | **Com 10** | **Get Physical** | Continua 4-4-2 (vira 4-4-1 tirando o 2º atacante); o choque compensa o homem a menos |
@@ -421,7 +425,7 @@ Como ele não troca sistema, os tweaks são a ferramenta principal dele durante 
 
 **Prioridade:** Get Physical é o primeiro a entrar e o último a sair; Disrupt, Take a Breather e Shut Up Shop se substituem (só um por vez).
 
-**Nunca:** **Throw the Kitchen Sink** (o teto é positive; perdendo ele aumenta o ataque sem largar o equilíbrio) · **Go Long** (redundante: as três táticas já têm Bypass Press, Goal Kicks: Long e goleiro no Target Forward) · **Swap Wings** (os meias abertos cruzam com o pé natural; trocados, cortam pra dentro, e `IW`/`PW` estão fora do perfil) · **Play Out from the Back** (sai direto) · **Press Aggressively** (salta e abre o buraco entre as linhas da 4.4) · **Go Narrower** (o ataque é pelos lados; no `cadeado` já tem Narrower) · **Play with More Patience** (direto e objetivo) · **Press Less Aggressively** (com o bloco no meio, recuar só a pressão separa as linhas, 4.4; no `cadeado` o Low Block já faz isso).
+**Nunca:** **Throw the Kitchen Sink** (o teto é positive; perdendo ele aumenta o ataque sem largar o equilíbrio) · **Go Long** (devolve a bola: foi o problema da versão anterior) · **Swap Wings** (os pontas cruzam com o pé natural) · **Press Aggressively** (salta e abre o buraco entre as linhas da 4.4) · **Go Narrower** (o ataque é pelos lados; no `cadeado` já tem Narrower) · **Press Less Aggressively** (com o bloco no meio, recuar só a pressão separa as linhas, 4.4; no `cadeado` o Low Block já faz isso).
 
 ---
 
@@ -431,21 +435,21 @@ Como ele não troca sistema, os tweaks são a ferramenta principal dele durante 
 |---|---|---|---|---|
 | **Eixo** | Cérebro | Corpo | Técnica | Solidez |
 | **Atributos** | Posicionamento, Decisões, Teamwork | Pace, Work Rate, Stamina | Técnica, Visão, Drible | Cabeceio, Impulsão, Teamwork, Concentração |
-| **Mentality casa** | balanced | attacking | positive | balanced |
+| **Mentality casa** | balanced | attacking | positive | balanced (positive contra menor) |
 | **Teto** | attacking | attacking | **very attacking** | positive |
 | **Piso** | cautious | positive | cautious | defensive |
 | **Forma com bola** | 4-2-3-1 / diamante | 4-3-3 / 4-2-3-1 | 4-2-3-1 / 4-3-3 | 4-4-2 |
 | **Forma sem bola** | 4-4-2 2DM / 4-4-1-1 | 4-4-2 2DM / 4-3-3 | 4-4-1-1 / 4-1-4-1 | 4-4-2 |
 | **Line of Engagement** | Mid Block | High Press | Mid Block | Mid Block |
-| **Trigger Press** | Standard | Much More Often | Standard | Less Often |
-| **Passe** | Shorter + Pass to Feet | More Direct + Into Space + Bypass | Shorter + Into Space | More Direct + Bypass |
+| **Trigger Press** | Standard | Much More Often | Standard | Standard |
+| **Passe** | Shorter + Pass to Feet | More Direct + Into Space + Bypass | Shorter + Into Space | Standard + Pass to Feet |
 | **Patience** | Work Ball Into Box | Hit Early Crosses | Work Ball Into Box | Standard (+ Play for Set Pieces) |
-| **Creative Freedom** | More Disciplined | Balanced | More Expressive | More Disciplined |
-| **Defensive Transition** | Regroup | Counter-Press | Regroup | Regroup |
-| **Complexidade das instruções de time** | 15 | 28 | 15 | 17 |
+| **Creative Freedom** | More Disciplined | Balanced | More Expressive | Balanced |
+| **Defensive Transition** | Regroup | Counter-Press | Regroup | Standard (Regroup em balanced) |
+| **Complexidade das instruções de time** | 15 | 28 | 15 | 13–14 |
 | **Troca forma?** | Roles antes da forma | Só com bola, perdendo | **Livremente** | **Nunca** |
 | **Tweak assinatura** | Play Out from the Back | Get Physical | Play with More Urgency | Get Physical |
-| **Tweaks que nunca usa** | Kitchen Sink, Shut Up Shop, Disrupt, Get Physical, GK Up | Go Long, Press Less, Shut Up Shop, Kitchen Sink, Patience, Play Out, Narrower, Disrupt, GK Up · Take a Breather só com 10 | Go Long, Get Physical, Disrupt, Shut Up Shop, Press Less, Press Aggressively (tweak) | Kitchen Sink, Go Long, Swap Wings, Play Out, Press Aggressively, Narrower, Patience, Press Less |
+| **Tweaks que nunca usa** | Kitchen Sink, Shut Up Shop, Disrupt, Get Physical, GK Up | Go Long, Press Less, Shut Up Shop, Kitchen Sink, Patience, Play Out, Narrower, Disrupt, GK Up · Take a Breather só com 10 | Go Long, Get Physical, Disrupt, Shut Up Shop, Press Less, Press Aggressively (tweak) | Kitchen Sink, Go Long, Swap Wings, Press Aggressively, Narrower, Press Less |
 
 ---
 

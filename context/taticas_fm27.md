@@ -574,147 +574,156 @@ Complexidade das roles: 16 com bola, 5 sem bola.
 
 Mentality entre defensive (só nos últimos 10) e positive. 4-4-2 com e sem bola, sempre. Muda roles, mentality e instruções; nunca a forma.
 
+**Revisão de 30/11/2026.** As versões anteriores davam menos de 30% de posse contra time pequeno e o ataque ficava só com os dois atacantes. Estas são o consenso de três análises (opus, sonnet e haiku). Saíram Bypass Press, More Direct, tiro de meta longo e Counter-Attack (devolviam a bola). Na base saiu o Less Often e entraram dois MC (um fica, outro chega) e um atacante de ligação. Configs: `muralha`, `muralha_bal` (postura balanced), `trator`, `cadeado`.
+
 ### 4.1 `muralha`
 
-> *Duas linhas de quatro e uma bola na área.*
+> *Duas linhas de quatro, e a bola passa por todas elas.*
 
-- **Forma com bola:** `4-4-2 2DM`
-- **Forma sem bola:** `4-4-2 2DM`
-- **Mentality:** balanced
-- **Linha de roles:** `GK/GK, FB/FB, NNCB/SCB, CB/CCB, FB/HFB, DM/SDM, BBM/DM, W/TWM, WM/TWM, TF/CF, CHF/CF`
+- **Forma com bola:** `4-4-2`
+- **Forma sem bola:** `4-4-2`
+- **Mentality:** positive contra time menor; balanced no resto (ver as duas posturas)
+- **Linha de roles:** `GK/GK, FB/HFB, CB/SCB, CB/CCB, WB/FB, MP/SCM, CHM/CM, W/TWM, W/TWM, TF/CF, DLF/TCF`
 
 | Slot | Com bola | Sem bola | Cx |
 |---|---|---|---|
 | GK | Goalkeeper | Goalkeeper | 1+1 |
-| DL | Full-Back | Full-Back | 0+0 |
-| DC | No-Nonsense Centre-Back | Stopping Centre-Back | 0+1 |
+| DL | Full-Back | Holding Full-Back | 0+1 |
+| DC | Centre-Back | Stopping Centre-Back | 1+1 |
 | DC | Centre-Back | Covering Centre-Back | 1+1 |
-| DR | Full-Back | Holding Full-Back | 0+1 |
-| DM | Defensive Midfielder | Screening Defensive Midfielder | 0+1 |
-| DM | Box-To-Box Midfielder | Defensive Midfielder | 1+0 |
+| DR | Wing-Back | Full-Back | 0+0 |
+| MC | Midfield Playmaker | Screening Central Midfielder | 2+1 |
+| MC | Channel Midfielder | Central Midfielder | 1+0 |
 | ML | Winger | Tracking Wide Midfielder | 0+1 |
-| MR | Wide Midfielder | Tracking Wide Midfielder | 0+1 |
+| MR | Winger | Tracking Wide Midfielder | 0+1 |
 | ST | Target Forward | Centre Forward | 1+0 |
-| ST | Channel Forward | Centre Forward | 1+0 |
+| ST | Deep-Lying Forward | Tracking Centre Forward | 2+1 |
 
-Complexidade das roles: 5 com bola, 7 sem bola.
+Complexidade das roles: 9 com bola, 8 sem bola.
 
-**Com bola.** Direto e pelos lados. A bola longa vai no Target Forward, o Channel Forward ataca a segunda bola e o corredor. O Winger da esquerda vai à linha de fundo com o lateral apoiando; à direita o meia cruza de trás e o lateral fica. Tudo vai pro alto, pro centroavante e pros zagueiros na bola parada. O Box-to-Box chega na área; o DM fica.
+**Com bola.** Sai curto pelos zagueiros e passa pelo Midfield Playmaker, que fica. O DLF recua entre as linhas; o Channel Midfielder e os dois pontas chegam com o Target Forward. À direita o Wing-Back passa o ponta; à esquerda o lateral fica. Tudo continua terminando em cruzamento pro TF.
 
-**Sem bola.** 4-4-2 compacto e paciente: pressiona pouco, não dá carrinho, impede o cruzamento. O DM fecha a frente da zaga (o buraco entre as linhas), um zagueiro sai no atacante e o outro cobre.
+**Sem bola.** 4-4-2 reto, pressão e transição no padrão. A linha sobe pra encurtar o campo; o MP fica de Screening na frente da zaga e o DLF acompanha o volante adversário.
 
 **Team instructions**
 
 | Fase | Instruções | Custo |
 |---|---|---|
-| Com bola | Passing Directness: More Direct (1) · Build-up Strategy: Bypass Press (0) · Attacking Width: Wider (1) · Progress Through: Both Flanks (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Creative Freedom: More Disciplined (3) · Attacking Transition: Counter-Attack (2) · Goal Kicks: Long (1) · GK Distribution Target: Target Forward (1) | 12 |
-| Sem bola | Line of Engagement: Mid Block (1) · Trigger Press: Less Often (1) · Defensive Transition: Regroup (1) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 5 |
-| **Total** | | **17** |
+| Com bola | Pass Reception: Pass to Feet (1) · Attacking Width: Wider (1) · Progress Through: Both Flanks (1) · Supporting Runs: Right Overlap (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Goal Kicks: Short (1) · GK Distribution Target: Centre-Backs (1) | 8 |
+| Sem bola | Line of Engagement: Mid Block (1) · Defensive Line: Higher (2) · Pressing Trap: Trap Outside (0) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 5 |
+| **Total** | | **13** |
 
 **Player instructions**
 
-- ML (W): Cross To: Target Man (2) — tudo na cabeça do TF
-- MR (WM): Cross To: Target Man (2) — idem
-- MR (WM): Cross From: Deep (1) — o lateral direito não passa, então ele cruza de trás
-- DR (FB): Positioning: Hold Position (1) — o lateral direito fica; quem apoia é o esquerdo
-- ST (TF): Dribbling: Hold Up Ball (1) — segura a bola longa pros meias chegarem
+- DL (FB): Positioning: Hold Position (1)
+- MC (MP): Positioning: Hold Position (1) — quem sobe é o CHM. Se a bola emperrar no meio, tirar
+- ML (W): Cross To: Target Man (2)
+- MR (W): Cross To: Target Man (2)
+- ST (TF): Dribbling: Hold Up Ball (1) — segura pra quem chega
 
-**Quando usar.** O padrão, em qualquer campo e contra qualquer adversário, com o XI estável que ele gosta. Se o adversário achar o espaço entre as linhas, aplicar a seção 4.4 do manual (linha Higher, Trap Outside, ST2 sem bola `TCF`).
+**Quando usar.** O padrão. **Duas posturas da mesma tática:**
 
-**Tweaks.** Get Physical contra time técnico (desliga com zagueiro/volante amarelado). Disrupt se o adversário continuar dominando a bola mesmo assim. Exploit the Width só se Wider + Both Flanks não estiverem gerando cruzamento. Sem Go Long (já tem Bypass Press, Goal Kicks: Long e goleiro no TF) e sem Swap Wings (os meias cruzam com o pé natural).
+| Postura | Quando | ST2 | Defensive Transition | Custo |
+|---|---|---|---|---|
+| **positive** | Contra time menor, desde o início | `DLF/TCF` | Standard (0) | 13 |
+| **balanced** | Adversário igual ou maior, vencendo por 2+, ou sofrendo contra-ataque | `CHF/CF` | Regroup (1) | 14 |
+
+Na balanced a linha de roles só troca o ST2 (`muralha_bal.json`).
+
+**Tweaks.** Get Physical contra time técnico. Play with More Patience contra bloco baixo. Exploit the Width se o adversário fechar por dentro.
 
 ### 4.2 `trator`
 
 > *Mesmo 4-4-2, mais gente na área.*
 
-- **Forma com bola:** `4-4-2 2DM`
-- **Forma sem bola:** `4-4-2 2DM`
+- **Forma com bola:** `4-4-2`
+- **Forma sem bola:** `4-4-2`
 - **Mentality:** positive (o teto dele)
-- **Linha de roles:** `GK/GK, WB/FB, NNCB/SCB, CB/CCB, WB/FB, DM/SDM, BBM/DM, W/WOWM, W/TWM, TF/CF, PO/CF`
+- **Linha de roles:** `GK/GK, WB/FB, CB/SCB, CB/CCB, WB/FB, MP/SCM, CHM/CM, W/TWM, W/TWM, TF/CF, PO/CF`
 
 | Slot | Com bola | Sem bola | Cx |
 |---|---|---|---|
 | GK | Goalkeeper | Goalkeeper | 1+1 |
 | DL | Wing-Back | Full-Back | 0+0 |
-| DC | No-Nonsense Centre-Back | Stopping Centre-Back | 0+1 |
+| DC | Centre-Back | Stopping Centre-Back | 1+1 |
 | DC | Centre-Back | Covering Centre-Back | 1+1 |
 | DR | Wing-Back | Full-Back | 0+0 |
-| DM | Defensive Midfielder | Screening Defensive Midfielder | 0+1 |
-| DM | Box-To-Box Midfielder | Defensive Midfielder | 1+0 |
-| ML | Winger | Wide Outlet Wide Midfielder | 0+1 |
+| MC | Midfield Playmaker | Screening Central Midfielder | 2+1 |
+| MC | Channel Midfielder | Central Midfielder | 1+0 |
+| ML | Winger | Tracking Wide Midfielder | 0+1 |
 | MR | Winger | Tracking Wide Midfielder | 0+1 |
 | ST | Target Forward | Centre Forward | 1+0 |
 | ST | Poacher | Centre Forward | 1+0 |
 
-Complexidade das roles: 5 com bola, 6 sem bola.
+Complexidade das roles: 8 com bola, 6 sem bola.
 
-**Com bola.** A `muralha` empurrada pra frente, na mesma forma. Os laterais viram Wing-Backs e dobram com os pontas, que cruzam cedo; o Poacher fica na linha do impedimento esperando a sobra do Target Forward. O Box-to-Box chega na área; o DM continua atrás.
+**Com bola.** A `muralha` com os dois laterais subindo, tempo alto e Poacher na área. O cruzamento cedo fica porque agora tem CHM e dois pontas chegando. Sem Shots From Distance: Encourage.
 
-**Sem bola.** Continua 4-4-2 e continua compacto. A linha sobe pra comprimir o campo e o time pressiona no padrão, não menos. O ponta esquerdo fica alto pra receber o contra-ataque, e o DM segue de Screening pra não abrir o buraco entre as linhas.
+**Sem bola.** Perdeu, pressiona na hora (Counter-Press); fora disso pressão no padrão. Atrás da bola ficam os zagueiros e o MP. Os dois pontas voltam: sem Wide Outlet.
 
 **Team instructions**
 
 | Fase | Instruções | Custo |
 |---|---|---|
-| Com bola | Passing Directness: More Direct (1) · Build-up Strategy: Bypass Press (0) · Attacking Width: Much Wider (2) · Progress Through: Both Flanks (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Creative Freedom: More Disciplined (3) · Attacking Transition: Counter-Attack (2) · Goal Kicks: Long (1) · GK Distribution Target: Target Forward (1) · Tempo: Higher (1) · Patience: Hit Early Crosses (1) · Supporting Runs: Overlap Both Flanks (1) · Shots From Distance: Encourage (1) | 17 |
+| Com bola | Pass Reception: Pass to Feet (1) · Attacking Width: Much Wider (2) · Tempo: Higher (1) · Progress Through: Both Flanks (1) · Supporting Runs: Overlap Both Flanks (1) · Patience: Hit Early Crosses (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Goal Kicks: Short (1) · GK Distribution Target: Centre-Backs (1) | 11 |
 | Sem bola | Line of Engagement: Mid Block (1) · Defensive Line: Higher (2) · Defensive Transition: Counter-Press (3) · Pressing Trap: Trap Outside (0) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 8 |
-| **Total** | | **25** |
+| **Total** | | **19** |
 
 **Player instructions**
 
-- ML (W): Cross To: Target Man (2) — na cabeça do TF
-- MR (W): Cross To: Target Man (2) — idem
-- ST (TF): Dribbling: Hold Up Ball (1) — segura pros Wing-Backs chegarem
+- MC (MP): Positioning: Hold Position (1) — a proteção à frente da zaga
+- ML (W): Cross To: Target Man (2)
+- MR (W): Cross To: Target Man (2)
+- ST (TF): Dribbling: Hold Up Ball (1) — segura pra quem chega
 
-**Quando usar.** Perdendo ou empatando quando precisa ganhar. Sai da `muralha` só com troca de roles e instruções; a forma e a dupla de volantes não mudam. A mentality fica em positive: attacking ele nunca usa.
+**Quando usar.** Perdendo ou precisando do gol. **Válvula:** se sofrer 2 contra 1 pela esquerda, o DL volta pra `FB/HFB` e o overlap vira só Right.
 
-**Atenção.** Com o ponta esquerdo alto (Wide Outlet) e o lateral subindo, a transição defensiva pela esquerda fica com o lateral sozinho contra dois. É o risco aceito pra perseguir o placar. Custo 25: é a mais cara do Casca, mas só fica em campo enquanto ele precisa do gol.
-
-**Tweaks.** Get Physical se o jogo estiver truncado. Play with More Urgency só se o Tempo Higher não bastar. Acréscimos, perdendo, escanteio ou falta perto da área: Goalkeeper Up for Set Pieces. Exploit the Width é redundante aqui (Much Wider).
+**Tweaks.** Get Physical no jogo truncado. Play with More Urgency só se o Tempo Higher não bastar. Nos acréscimos, Goalkeeper Up for Set Pieces.
 
 ### 4.3 `cadeado`
 
-> *Fecha a porta e joga a chave pra frente.*
+> *Fecha a porta, mas não joga a chave fora.*
 
 - **Forma com bola:** `4-4-2 2DM`
 - **Forma sem bola:** `4-4-2 2DM`
 - **Mentality:** cautious (defensive nos últimos 10)
-- **Linha de roles:** `NNGK/LHGK, FB/HFB, NNCB/SCB, CB/CCB, FB/HFB, DM/SDM, DM/SDM, WM/TWM, WM/TWM, TF/COCF, DLF/TCF`
+- **Linha de roles:** `GK/LHGK, FB/HFB, NNCB/SCB, CB/CCB, FB/HFB, DLP/SDM, DM/SDM, WM/TWM, WM/TWM, TF/COCF, DLF/TCF`
 
 | Slot | Com bola | Sem bola | Cx |
 |---|---|---|---|
-| GK | No-Nonsense Goalkeeper | Line-Holding Goalkeeper | 0+0 |
+| GK | Goalkeeper | Line-Holding Goalkeeper | 1+0 |
 | DL | Full-Back | Holding Full-Back | 0+1 |
 | DC | No-Nonsense Centre-Back | Stopping Centre-Back | 0+1 |
 | DC | Centre-Back | Covering Centre-Back | 1+1 |
 | DR | Full-Back | Holding Full-Back | 0+1 |
-| DM | Defensive Midfielder | Screening Defensive Midfielder | 0+1 |
+| DM | Deep-Lying Playmaker | Screening Defensive Midfielder | 1+1 |
 | DM | Defensive Midfielder | Screening Defensive Midfielder | 0+1 |
 | ML | Wide Midfielder | Tracking Wide Midfielder | 0+1 |
 | MR | Wide Midfielder | Tracking Wide Midfielder | 0+1 |
 | ST | Target Forward | Central Outlet Centre Forward | 1+1 |
 | ST | Deep-Lying Forward | Tracking Centre Forward | 2+1 |
 
-Complexidade das roles: 4 com bola, 10 sem bola.
+Complexidade das roles: 6 com bola, 10 sem bola.
 
-**Com bola.** Sem pressa e sem risco. Bola longa no Target Forward, que segura enquanto o time sobe junto; o DLF recua pra dar apoio e prender a bola no campo de ataque. Ninguém se arrisca pela lateral: os laterais ficam.
+**Com bola.** Sem pressa: recuperou, sai pelo Deep-Lying Playmaker. Sem chutão obrigatório do goleiro (Goal Kicks Mixed, alvo Balanced). O TF e o DLF prendem a bola até o time sair. O zagueiro No-Nonsense fica só aqui, pra limpar a área.
 
-**Sem bola.** Bloco baixo inteiro, não só a linha: duas linhas de quatro baixas e juntas, com os dois volantes de Screening tapando o meio. O DLF volta acompanhando o volante adversário, o TF fica lá na frente pra aliviar, e a defesa recua em vez de sair, contra cruzamento e bola nas costas.
+**Sem bola.** Bloco baixo inteiro, dois volantes de Screening, DLF no volante adversário.
 
 **Team instructions**
 
 | Fase | Instruções | Custo |
 |---|---|---|
-| Com bola | Passing Directness: More Direct (1) · Build-up Strategy: Bypass Press (0) · Attacking Width: Narrower (1) · Progress Through: Both Flanks (1) · Tempo: Lower (1) · Time Wasting: More Often (?) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Creative Freedom: More Disciplined (3) · Attacking Transition: Hold Shape (1) · Goal Kicks: Long (1) · GK Distribution Speed: Slow Pace Down (1) · GK Distribution Target: Target Forward (1) | 13+? |
+| Com bola | Pass Reception: Pass to Feet (1) · Attacking Width: Narrower (1) · Tempo: Lower (1) · Set Pieces: Play for Set Pieces (1) · Creative Freedom: More Disciplined (3) · Attacking Transition: Hold Shape (1) · GK Distribution Speed: Slow Pace Down (1) | 9 |
 | Sem bola | Line of Engagement: Low Block (0) · Defensive Line: Lower (1) · Defensive Line Behaviour: Drop Off More (1) · Trigger Press: Less Often (1) · Defensive Transition: Regroup (1) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 6 |
-| **Total** | | **19+?** |
+| **Total** | | **15** |
 
 **Player instructions**
 
-- ST (TF): Dribbling: Hold Up Ball (1) — segura a bola longe do gol
-- DL (FB): Positioning: Hold Position (1) — lateral não passa do meio-campo
-- DR (FB): Positioning: Hold Position (1) — idem
+- DM (DLP): Positioning: Hold Position (1)
+- ST (TF): Dribbling: Hold Up Ball (1)
+- DL (FB): Positioning: Hold Position (1)
+- DR (FB): Positioning: Hold Position (1)
 
-**Quando usar.** Segurando vantagem a partir dos 70'. Cautious até os 80'; defensive nos últimos 10. O `TCF` e os dois Screening já são parte do remédio da seção 4.4 do manual. O bloco desce inteiro (Low Block + linha Lower), então as linhas não se separam. Se mesmo assim o adversário achar o espaço entre as linhas, aplicar o resto da 4.4: acrescentar Pressing Trap: Trap Outside e, só se não resolver, subir a linha até Standard (Defensive Line Behaviour: Balanced). Nunca Higher: com goleiro de linha (`LHGK`) e zagueiro No-Nonsense, linha alta é bola nas costas.
+**Quando usar.** Vencendo, dos 70' em diante. Nos últimos 10, com a mentality defensive, Time Wasting: More Often é ajuste opcional (custo não confirmado; se estourar, tirar Set Pieces antes de Hold Shape). Posse baixa aqui é esperada. Entre as linhas: Trap Outside e, se não resolver, linha Standard.
 
-**Tweaks.** Disrupt quando o adversário começa a rodar a bola na entrada da área. Depois dos 85', vencendo por um gol: Shut Up Shop no lugar do Disrupt. Take a Breather só por cansaço, também no lugar do Disrupt (a tática já tem Tempo Lower, Time Wasting e Low Block). Vencendo por 2+: só Disrupt, sem Shut Up Shop. Nunca Press Aggressively: o bloco é baixo e o goleiro é de linha.
+**Tweaks.** Disrupt quando o adversário roda a bola na entrada da área. Depois dos 85', vencendo por um: Shut Up Shop no lugar do Disrupt. Take a Breather só por cansaço.
