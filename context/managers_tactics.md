@@ -95,7 +95,7 @@ O FM27 tem 15 tweaks que dá pra dar durante o jogo, por cima da tática. São a
 
 | | Preferidas | Aceitáveis | Nunca |
 |---|---|---|---|
-| **Com bola** | `4-2-3-1 DM AM Wide` · `4-4-2 Diamond Narrow` (o 4-3-1-2 dele) | `4-3-3 DM Wide` · `4-2-2-2 DM AM Narrow` (dois DM, dois AMC, dois ST; não é forma pronta do jogo, confirmar se dá pra montar) | `4-2-4`, qualquer coisa com 2 atacantes abertos e um meio só |
+| **Com bola** | `4-2-3-1 DM AM Wide` · `4-4-2 Diamond Narrow` (o 4-3-1-2 dele) | `4-3-3 DM Wide` · `4-2-2-2 DM AM Narrow` (dois DM, dois AMC, dois ST; não é forma pronta do jogo, confirmar se dá pra montar) · `5-2-1-2 DM AM` (três zagueiros, **só com 4 atrás sem bola**: o `tripé`) | `4-2-4`, qualquer coisa com 2 atacantes abertos e um meio só |
 | **Sem bola** | `4-4-2 2DM` · `4-4-1-1 2DM` | `4-1-4-1 DM` · `4-4-2 Diamond Narrow` | Linha de 5 como forma-base |
 
 **Princípio:** sem bola, sempre **duas camadas de proteção** no meio (dois DM, ou DM + MC de contenção). Com bola, sempre pelo menos **3 jogadores atrás da linha da bola** na saída (2 zagueiros + DM, ou zaga + lateral invertido).
@@ -157,9 +157,9 @@ Para ele, tweak é o passo mais barato da ordem da 1.4: entra junto com o degrau
 | Bloco médio sendo furado com facilidade | **Press Less Aggressively** | Fecha a forma em vez de correr atrás. Não com `engrenagem` |
 | Empate travado ou perdendo (60'+) | **Play with More Urgency** | Sequência única: `relógio` em positive **+ Urgency** → se não resolver, `engrenagem` mantendo Urgency → 75' attacking |
 | Já na `engrenagem`, adversário saindo jogando com calma | **Press Aggressively** | Só com a `engrenagem` (High Press + linha Higher). Com Mid Block abre espaço entre zaga e meio |
-| Adversário com bloco estreito, `relógio` | **Exploit the Width** | O `relógio` tem um aberto de cada lado |
-| Adversário fechando os lados, `xadrez`/`pêndulo`/`compasso` | **Go Narrower** | As formas estreitas dele vivem do meio |
-| Lateral adversário fraco do outro lado | **Swap Wings** | Só no `relógio`/`engrenagem`, onde há dois pontas |
+| Adversário com bloco estreito, `relógio`/`metrônomo` | **Exploit the Width** | Os dois têm um aberto de cada lado |
+| Adversário fechando os lados, `xadrez`/`pêndulo`/`compasso`/`tripé` | **Go Narrower** | As formas estreitas dele vivem do meio |
+| Lateral adversário fraco do outro lado | **Swap Wings** | Só no `relógio`/`engrenagem`/`metrônomo`, onde há dois pontas |
 | **Com 10** | **Press Less Aggressively** + **Play with More Patience** | Forma antes de tudo; a bola descansa no pé |
 | **Contra 10** | **Exploit the Width** + **Play with More Patience** | Roda a bola de lado a lado até o buraco abrir; nada de forçar |
 | **Vantagem de 2+** | Patience (se ainda forçar) | Nada de Breather nem Press Less: controla |

@@ -1,6 +1,6 @@
 # Táticas FM27
 
-Catorze táticas (três por técnico, mais duas extras do Giovani), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
+Dezesseis táticas (três por técnico, mais quatro extras do Giovani), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
 
 **Status:** propostas, ainda sem jogo no save. Viram config (`configs/<time>/<nome>.json`) quando aprovadas.
 
@@ -272,6 +272,123 @@ Complexidade das roles: 13 com bola, 6 sem bola. A linha de 3 da saída é feita
 **Atenção.** Sem amostra. Conferir no jogo (1) se a forma `4-2-2-2 DM AM Narrow` existe com esse nome (não está entre as formas sugeridas nos dados extraídos) e (2) se o jogo leva o AMC da esquerda para ML e o da direita para MR na forma sem bola. Se o mapeamento for outro, as roles sem bola desses dois slots mudam. Mesmas formas do `pêndulo` (1.4): os dois diferem nas roles da frente e no Trap Outside.
 
 **Tweaks.** Go Narrower combina com o quadrado; Exploit the Width só contra bloco baixo e fechado, e só se os laterais tiverem perna. Play Out from the Back contra pressão (versão A, com o HB). Vencendo: Play with More Patience só se o time ainda forçar. Perdendo: Play with More Urgency junto com a mentality positive.
+
+### 1.6 `tripé`
+
+> *Três atrás pra sair, quatro atrás pra defender.*
+
+Do save do Corinthians. Config: `configs/corinthians/tripe.json` (mesmos pesos do `relogio.json`). Revisada com um segundo agente em 27/11/2026.
+
+- **Forma com bola:** `5-2-1-2 DM AM`
+- **Forma sem bola:** `4-4-2 Diamond Narrow`
+- **Mentality:** balanced
+- **Linha de roles:** `BPGK/GK, WB/FB, CB/CB, BPCB/SDM, CB/CCB, WB/HFB, DM/WCCM, DLP/SCM, AP/TAM, DLF/TCF, CF/CF`
+
+**Por que este par.** O manual (1.1) proíbe linha de 5 como forma-base sem bola, então os três zagueiros existem só com bola. O jogo oferece quatro pares de 5 atrás com bola e 4 atrás sem bola. Este (preset CATENACCIO) é o que guarda o DNA do Giovani: dois volantes, um AP e a dupla em que um vem e o outro vai. O `5-3-2 DM WB → 4-4-2 2DM` tem forma sem bola preferida, mas não tem AMC, repete o meio do `metrônomo` e o mapeamento dele é ambíguo. O `5-2-3 DM Wide → 4-3-3 DM Wide` perde a dupla de ataque e a forma sem bola não está na lista dele.
+
+**Mapeamento suposto (por proximidade, confirmar na tela):** WBL→DL, WBR→DR, DC esquerdo e direito→DC, **DC central→DM**, os dois DM→MC, AMC→AMC, ST→ST. O zagueiro central com bola é o volante sem bola: o Half Back ao contrário, já embutido na forma.
+
+| Slot | Com bola | Sem bola | Cx |
+|---|---|---|---|
+| GK | Ball-Playing Goalkeeper | Goalkeeper | 2+1 |
+| WBL → DL | Wing-Back | Full-Back | 0+0 |
+| DC (esq) → DC | Centre-Back | Centre-Back | 1+0 |
+| DC (centro) → DM | Ball-Playing Centre-Back | Screening Defensive Midfielder | 2+1 |
+| DC (dir) → DC | Centre-Back | Covering Centre-Back | 1+1 |
+| WBR → DR | Wing-Back | Holding Full-Back | 0+1 |
+| DM (esq) → MC | Defensive Midfielder | Wide Covering Central Midfielder | 0+2 |
+| DM (dir) → MC | Deep-Lying Playmaker | Screening Central Midfielder | 1+1 |
+| AMC | Advanced Playmaker | Tracking Attacking Midfielder | 2+1 |
+| ST | Deep-Lying Forward | Tracking Centre Forward | 2+1 |
+| ST | Centre Forward | Centre Forward | 0+0 |
+
+Complexidade das roles: 11 com bola, 9 sem bola.
+
+**Com bola.** Três zagueiros e dois volantes: cinco atrás da bola o tempo todo, e não só três. O zagueiro central é quem sai jogando, e a largura é dos dois Wing-Backs. O DLP (à direita) organiza, o DM (à esquerda) protege, o AP flutua entre as linhas, o DLF vem buscar e o CF ataca o espaço que ele deixa.
+
+**Sem bola.** O losango do `xadrez`. O zagueiro central sobe para volante de Screening, os dois volantes abrem para a linha dos MC e os Wing-Backs viram laterais. O WCCM fica na frente do lateral esquerdo, que não segura a linha. O direito já é Holding Full-Back, então o CM desse lado só fecha o meio (Screening).
+
+**Regra do slot central.** O otimizador só confere a posição com bola, então põe qualquer zagueiro ali. Esse slot é **só para jogador com DC e DM**: Gio > Raniele > André Ramalho. Sem o Gio, o otimizador escala o Gabriel Paulista (só DC) de SDM e o Raniele de zagueiro de fora. Nesse caso, inverter os dois na mão, que custa 0,28.
+
+**Team instructions**
+
+| Fase | Instruções | Custo |
+|---|---|---|
+| Com bola | Passing Directness: Shorter (2) · Pass Reception: Pass to Feet (1) · Patience: Work Ball Into Box (2) · Creative Freedom: More Disciplined (3) · Attacking Transition: Counter-Attack (2) · Goal Kicks: Short (1) · GK Distribution Target: Centre-Backs (1) | 12 |
+| Sem bola | Line of Engagement: Mid Block (1) · Defensive Transition: Regroup (1) · Tackling: Stay on Feet (1) · Pressing Trap: Trap Inside (0) | 3 |
+| **Total** | | **15** |
+
+- **Build-up Strategy: Play Through Press (+3)** é onde ela mais faz sentido: três zagueiros contra dois atacantes que pressionam.
+
+**Player instructions**
+
+- Nenhuma.
+
+**Quando usar.** É tática de início, contra dupla de ataque que pressiona a saída: o 3 contra 2 atrás é o que ela tem de diferente. É irmã do `xadrez`, como a `engrenagem` é do `relógio`: a forma sem bola é a mesma, e o que muda é o jogo com bola (os dois laterais sobem e os dois volantes ficam atrás da bola). **Não entra no meio do jogo vindo do `relógio` ou da `engrenagem`**, porque mudaria a forma sem bola, que é a última coisa que o Giovani troca. Segurar vitória a partir do `xadrez` com ela ficou fora do 1.4 até ter amostra. Vencendo: DLP → `DM/SCM`, os dois Wing-Backs sem bola em `HFB` (o esquerdo `WB/HFB`), Passing Directness: Much Shorter, Tempo: Lower, Time Wasting: More Often, Attacking Transition: Hold Shape, mentality cautious. Perdendo: AP → `SS`, DLP sem bola `SCM` → `PRCM`, CF com Pressing Intensity: Higher e mentality positive; se não resolver, trocar pro `xadrez` (com bola fica 4 atrás e entra um MC, sem bola não muda nada).
+
+**Elenco (Corinthians, export 2026-11-27_22-28-21, sem exclusões).** Gio (DC central) 18,59, Gabriel Paulista 14,55, Gustavo Henrique 15,14, Raniele (DM/WCCM) 13,70, André (DLP/SCM) 13,99, Garro (AP) 14,54. É o XI do `xadrez` com o Raniele no lugar do Breno. **A zaga é curta:** os titulares de verdade são o Gustavo Henrique (33) e o Gabriel Paulista (36, `Lst`). O Raniele (DC/DM/MC, 13,7 de zagueiro) é o primeiro reserva de qualquer slot de zaga; depois deles vêm o André Ramalho (34, 12,7), o Renato (12,1) e o Djalma (17, 11,8). Com esse banco, é tática de jogo pontual, não de rodízio. Se o Gabriel Paulista sair, a tática pede um zagueiro contratado.
+
+**Atenção.** Sem amostra. Conferir na tela (1) se o jogo leva o DC central para DM e os dois DM para MC no diamante sem bola, e (2) qual WB vira qual lateral. Se o mapeamento for outro, as roles sem bola dos DC e dos DM mudam. `5-2-1-2 DM AM` entrou no manual 1.1 como forma aceitável com bola só para esta tática.
+
+**Tweaks.** Play Out from the Back é a assinatura dele e aqui faz ainda mais sentido (três na saída). Go Narrower contra quem fecha os lados, como no `xadrez`. Vencendo: Play with More Patience só se o time ainda forçar. Perdendo: Play with More Urgency junto com a mentality positive. Nunca Exploit the Width: a largura já é toda dos Wing-Backs, e esticar mais abre o lado do losango sem bola.
+
+### 1.7 `metrônomo`
+
+> *Um volante só, e o time joga no tempo dele.*
+
+Do save do Corinthians. Config: `configs/corinthians/metronomo.json` (mesmos pesos do `relogio.json`). Revisada com um segundo agente em 27/11/2026.
+
+- **Forma com bola:** `4-3-3 DM Wide`
+- **Forma sem bola:** `4-1-4-1 DM`
+- **Mentality:** balanced
+- **Linha de roles:** `BPGK/GK, WB/FB, BPCB/CB, CB/CCB, FB/HFB, DLP/SDM, CM/SCM, MP/CM, IW/TWM, W/TWM, DLF/TCF`
+
+**Por que este par.** É preset do jogo (CONTROL_POSSESSION), as duas formas são aceitáveis no manual 1.1 e é o mapeamento mais limpo de todas as táticas dele: só o AML vai para ML e o AMR para MR. O `4-3-3 → 4-4-2 2DM` tem forma sem bola preferida, mas obriga um MC a virar ST e o outro a virar DM.
+
+| Slot | Com bola | Sem bola | Cx |
+|---|---|---|---|
+| GK | Ball-Playing Goalkeeper | Goalkeeper | 2+1 |
+| DL | Wing-Back | Full-Back | 0+0 |
+| DC | Ball-Playing Centre-Back | Centre-Back | 2+0 |
+| DC | Centre-Back | Covering Centre-Back | 1+1 |
+| DR | Full-Back | Holding Full-Back | 0+1 |
+| DM | Deep-Lying Playmaker | Screening Defensive Midfielder | 1+1 |
+| MC (esq) | Central Midfielder | Screening Central Midfielder | 0+1 |
+| MC (dir) | Midfield Playmaker | Central Midfielder | 2+0 |
+| AML → ML | Inside Winger | Tracking Wide Midfielder | 1+1 |
+| AMR → MR | Winger | Tracking Wide Midfielder | 0+1 |
+| ST | Deep-Lying Forward | Tracking Centre Forward | 2+1 |
+
+Complexidade das roles: 11 com bola, 8 sem bola.
+
+**Com bola.** Um pivô só dita o tempo: a saída é 2 zagueiros + DLP fixo (o "2 zagueiros + DM" do manual 1.1), e não o lateral invertido do `relógio`. O CM da esquerda segura atrás e o MP da direita é o interior que chega. Não tem 10 fixo: o espaço do AMC é ocupado por quem chega (MP e o Inside Winger da esquerda, com o Wing-Back passando por fora) e pelo DLF, que recua para buscar. À direita, o Winger fica aberto, com o Full-Back atrás dele.
+
+**Sem bola.** 4-1-4-1 em bloco médio. Duas camadas: o DLP vira Screening DM na frente da zaga e o CM da esquerda faz Screening na linha do meio. Os pontas descem acompanhando os laterais adversários, e o DLF marca o volante deles.
+
+**Regra do pivô.** O pivô é o Gio, por desenho. O otimizador põe o Gio no CM/SCM e o André no DLP/SDM porque a soma dá 0,19 a mais. Na tela, trocar os dois: o jogo do `metrônomo` passa pelo pivô.
+
+**Team instructions**
+
+| Fase | Instruções | Custo |
+|---|---|---|
+| Com bola | Passing Directness: Shorter (2) · Pass Reception: Pass to Feet (1) · Patience: Work Ball Into Box (2) · Creative Freedom: More Disciplined (3) · Attacking Transition: Counter-Attack (2) · Goal Kicks: Short (1) · GK Distribution Target: Centre-Backs (1) | 12 |
+| Sem bola | Line of Engagement: Mid Block (1) · Defensive Transition: Regroup (1) · Tackling: Stay on Feet (1) · Pressing Trap: Trap Outside (0) | 3 |
+| **Total** | | **15** |
+
+- **Trap Outside**, como no `compasso`: com ML e MR sem bola, empurra o adversário para o corredor, onde ponta e lateral dobram.
+- Opcional: **Supporting Runs: Left Overlap (1)**, pelo Wing-Back por fora do Inside Winger. Total 16.
+
+**Player instructions**
+
+- DM (DLP): Positioning: Hold Position (1) — o pivô não sai da frente da zaga (1+1 = 2 de 4)
+
+**Quando usar.** Contra meio de 3 sem 10 fixo (4-3-3): o 4-1-4-1 espelha o 3 contra 3, e o TCF marca o volante deles. Também contra bloco baixo que marca o AP do `relógio`: aqui não tem 10 fixo para marcar, e quem chega é o MP vindo de trás. **Não usar contra AMC perigoso:** ali o certo é o `relógio`, que tem dois DM sem bola. Vencendo: MP → `CM/SCM`, Wing-Back esquerdo → `FB/HFB`, Passing Directness: Much Shorter, Tempo: Lower, Time Wasting: More Often, Attacking Transition: Hold Shape, mentality cautious. Perdendo: MP sem bola `CM` → `PRCM`, DLF sem bola `TCF` → `CF` com Pressing Intensity: Higher e mentality positive; se não resolver, `engrenagem` (muda a forma, então só no fim, como no manual 1.4).
+
+**Elenco (Corinthians, export 2026-11-27_22-28-21, sem exclusões).** O XI é o mesmo do `relógio`: Breno desce do AMC para o MP, Garro vira Winger à direita (14,31) e Bonsu Inside Winger à esquerda (13,35). A diferença é de mecânica, não de jogador. O Gui Negão (DLF, 12,85) ganha do Yuri Alberto, que vira reserva aqui.
+
+**Atenção.** Sem amostra. Diferença do `relógio` em uma frase: saída pelo pivô em vez do lateral invertido, e meia que chega em vez de 10 fixo.
+
+**Tweaks.** Exploit the Width contra bloco estreito (tem um aberto de cada lado). Swap Wings para pôr o ponta melhor contra o lateral mais fraco. Play Out from the Back contra pressão (2 zagueiros + o pivô). Vencendo: Play with More Patience só se o time ainda forçar. Perdendo: Play with More Urgency junto com a mentality positive.
 
 ---
 
