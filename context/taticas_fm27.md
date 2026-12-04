@@ -1,6 +1,6 @@
 # Táticas FM27
 
-Catorze táticas (três por técnico, mais duas extras do Giovani), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
+Quinze táticas (três por técnico, mais duas extras do Giovani e uma do Casca), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
 
 **Status:** propostas, ainda sem jogo no save. Viram config (`configs/<time>/<nome>.json`) quando aprovadas.
 
@@ -727,3 +727,63 @@ Complexidade das roles: 6 com bola, 10 sem bola.
 **Quando usar.** Vencendo, dos 70' em diante. Nos últimos 10, com a mentality defensive, Time Wasting: More Often é ajuste opcional (custo não confirmado; se estourar, tirar Set Pieces antes de Hold Shape). Posse baixa aqui é esperada. Entre as linhas: Trap Outside e, se não resolver, linha Standard.
 
 **Tweaks.** Disrupt quando o adversário roda a bola na entrada da área. Depois dos 85', vencendo por um: Shut Up Shop no lugar do Disrupt. Take a Breather só por cansaço.
+
+### 4.4 `trincheira`
+
+> *Cava, espera e sai em dois passes.*
+
+Inspirada no Atlético do Simeone, ditada pelo usuário em 04/12/2026 e fechada em consenso entre dois agentes (opus e sonnet). Ainda sem config.
+
+- **Forma com bola:** `4-4-2`
+- **Forma sem bola:** `4-4-2`
+- **Mentality:** cautious
+- **Linha de roles:** `NNGK/GK, FB/FB, CB/CB, CB/CB, FB/FB, W/WM, CHM/SCM, CHM/SCM, W/WM, PO/SOCF, TF/COCF`
+
+**Do ditado pra cá.** Ditado: `GK NGK/GK · DR FB/FB · DC CB/CB · DC CB/CB · DL FB/FB · MR IW/WMF · MC CHM/DM · MC CHM/DM · ML W/WMF · ST P/SCF · ST CFD/OCF`. Leitura das siglas: NGK = No-Nonsense Goalkeeper, WMF = Wide Midfielder sem bola, "DM" no MC = Screening Central Midfielder (não existe DM sem bola no MC), P = Poacher, SCF = Splitting Outlet Centre Forward, CFD = Centre Forward, OCF = Central Outlet Centre Forward. As duas alterações permitidas:
+
+1. **ST `CF/COCF` → `TF/COCF`.** Sempre um TF: sem ele o cruzamento e a bola parada não têm destino.
+2. **MR `IW/WM` → `W/WM`.** IW está fora do perfil e, com dois CHM e dois atacantes, punha cinco por dentro e deixava o lado direito só com o lateral. A assimetria do Simeone fica no overlap da direita.
+
+**Resíduos assumidos** (ficaram do ditado, fora do 4.2 de `managers_tactics.md`): goleiro No-Nonsense (remendado com Goal Kicks: Mixed e sem alvo do goleiro); dois atacantes de saída sem TCF (a dupla de SCM cobre o volante adversário); Counter-Attack, que é "nunca na base" mas aqui é tática de jogo grande, com posse baixa aceita.
+
+| Slot | Com bola | Sem bola | Cx |
+|---|---|---|---|
+| GK | No-Nonsense Goalkeeper | Goalkeeper | 0+1 |
+| DL | Full-Back | Full-Back | 0+0 |
+| DC | Centre-Back | Centre-Back | 1+0 |
+| DC | Centre-Back | Centre-Back | 1+0 |
+| DR | Full-Back | Full-Back | 0+0 |
+| MC (esq) | Channel Midfielder | Screening Central Midfielder | 1+1 |
+| MC (dir) | Channel Midfielder | Screening Central Midfielder | 1+1 |
+| ML | Winger | Wide Midfielder | 0+0 |
+| MR | Winger | Wide Midfielder | 0+0 |
+| ST | Poacher | Splitting Outlet Centre Forward | 1+2 |
+| ST | Target Forward | Central Outlet Centre Forward | 1+1 |
+
+Complexidade das roles: 6 com bola, 6 sem bola.
+
+**Com bola.** Recuperou, sai rápido: o TF segura, o Poacher ataca as costas, os pontas abertos cruzam pro TF. O CHM esquerdo segura posição; o direito chega pelo canal. O lateral direito passa o ponta (Right Overlap); o esquerdo fica.
+
+**Sem bola.** Duas linhas de quatro compactas, os dois MC de Screening fechando o meio, funil pros lados (Trap Outside) e cruzamento bloqueado. Os dois atacantes ficam altos como saída: o SOCF entre zagueiro e lateral, o COCF no meio.
+
+**Team instructions**
+
+| Fase | Instruções | Custo |
+|---|---|---|
+| Com bola | Pass Reception: Pass to Feet (1) · Attacking Width: Wider (1) · Attacking Transition: Counter-Attack (2) · Progress Through: Both Flanks (1) · Supporting Runs: Right Overlap (1) · Crossing Style: Floated Crosses (1) · Set Pieces: Play for Set Pieces (1) · Goal Kicks: Mixed (0) | 8 |
+| Sem bola | Line of Engagement: Mid Block (1) · Defensive Line: Standard (0) · Defensive Transition: Regroup (1) · Pressing Trap: Trap Outside (0) · Tackling: Stay on Feet (1) · Cross Engagement: Stop Crosses (1) | 4 |
+| **Total** | | **12** |
+
+**Player instructions**
+
+- DL (FB): Positioning: Hold Position (1)
+- MC esq (CHM): Positioning: Hold Position (1) — o que fica; o outro chega
+- ML (W): Cross To: Target Man (2)
+- MR (W): Cross To: Target Man (2)
+- ST (TF): Dribbling: Hold Up Ball (1)
+
+Sem Pressing Intensity no Poacher: PO (1) + SOCF (2) + Higher (2) passa de 4.
+
+**Quando usar.** Adversário claramente maior, quase sempre fora, aceitando posse baixa e vivendo de recuperação e contra-ataque. Igual ou pouco maior continua `muralha_bal`. Vencendo, `cadeado` a partir dos 70'; perdendo, `trator`. **Válvula:** sofrendo entre as linhas, Defensive Line sobe pra Higher (2) antes de mexer na mentality (4.4 do manual).
+
+**Tweaks.** Get Physical é a assinatura e o lado "cholo" dela (no lugar de Get Stuck In, que abriria o buraco entre as linhas); Disrupt se o adversário dominar mesmo assim; Shut Up Shop depois dos 85' vencendo por um; Goalkeeper Up for Set Pieces perdendo nos acréscimos. Nunca Go Long, Press Aggressively nem Press Less Aggressively.
