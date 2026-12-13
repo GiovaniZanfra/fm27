@@ -1,6 +1,6 @@
 # Táticas FM27
 
-Quinze táticas (três por técnico, mais duas extras do Giovani e uma do Casca), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
+Dezesseis táticas (três por técnico, mais duas extras do Giovani, uma do Keller e uma do Casca), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
 
 **Status:** propostas, ainda sem jogo no save. Viram config (`configs/<time>/<nome>.json`) quando aprovadas.
 
@@ -422,6 +422,66 @@ Complexidade das roles: 9 com bola, 11 sem bola.
 **Quando usar.** Contra time grande, principalmente fora de casa (a "emboscada" do manual 2.4). É a tática de início contra grande. Saiu na frente: vai pra `avalanche` com o ajuste de vitória (prende o adversário em vez de esperar); a forma é a mesma, só mudam roles e instruções. Saiu atrás: vai pra `vertigem` (muda só a forma com bola).
 
 **Tweaks.** Get Physical desde o início contra time técnico (é a assinatura dele). Press Aggressively não entra: com Mid Block e linha padrão abre o buraco; se é hora de apertar, troca pra `avalanche`. Saiu na frente ou atrás: troca de tática (`avalanche` / `vertigem`), não tweak.
+
+### 2.4 `matilha`
+
+> *Caça em bando: ninguém pressiona sozinho.*
+
+Do save do Palmeiras, ditada pelo usuário em 13/12/2026, com duas alterações. Config: `configs/palmeiras/matilha.json` (mesmos pesos da `avalanche.json`).
+
+- **Forma com bola:** `4-2-3-1 DM AM Wide`
+- **Forma sem bola:** `4-2-4` (dois MC, AML/AMR e dois ST)
+- **Mentality:** attacking
+- **Linha de roles:** `BPGK/SWK, WB/PRFB, BPCB/SCB, BPCB/SCB, WB/PRFB, DM/SCM, BBP/PRCM, IF/TW, SS/TCF, IF/TW, CF/TCF`
+
+**Do ditado pra cá.** As duas roles trocadas estão na lista "fora do perfil" do manual (2.2); o resto ficou como ditado.
+
+1. **DM `DLP/SCM` → `DM/SCM`.** O DLP recua e dita o ritmo com calma, e o Keller quer a bola na frente rápido. O volante que fica só protege e entrega.
+2. **AMC `AP/TCF` → `SS/TCF`.** O AP procura a bola entre as linhas; o SS ataca a área, que é a função do meia do Keller. A criação fica com o BBP, que cria correndo.
+
+| Slot | Com bola | Sem bola | Cx |
+|---|---|---|---|
+| GK | Ball-Playing Goalkeeper | Sweeper Keeper | 2+2 |
+| DL | Wing-Back | Pressing Full-Back | 0+2 |
+| DC | Ball-Playing Centre-Back | Stopping Centre-Back | 2+1 |
+| DC | Ball-Playing Centre-Back | Stopping Centre-Back | 2+1 |
+| DR | Wing-Back | Pressing Full-Back | 0+2 |
+| DM → MC | Defensive Midfielder | Screening Central Midfielder | 0+1 |
+| DM → MC | Box-To-Box Playmaker | Pressing Central Midfielder | 3+2 |
+| AML | Inside Forward | Tracking Winger | 2+1 |
+| AMC → ST | Second Striker | Tracking Centre Forward | 1+1 |
+| AMR | Inside Forward | Tracking Winger | 2+1 |
+| ST | Centre Forward | Tracking Centre Forward | 0+1 |
+
+Complexidade das roles: 14 com bola, 15 sem bola.
+
+**Com bola.** Os dois Inside Forwards fecham na área e os dois Wing-Backs dão toda a largura. O Second Striker passa do Centre Forward, e o Box-to-Box Playmaker conduz e arma chegando de trás. Só o DM e os dois zagueiros ficam. Os zagueiros e o goleiro passam bem, então a bola direta sai já nas costas da defesa.
+
+**Sem bola.** Quatro na primeira linha: os dois atacantes fecham os volantes adversários e os pontas acompanham os laterais. Os dois Pressing Full-Backs saltam nos pontas, o Pressing CM salta no meia e o Screening CM fecha o passe por dentro. Os dois zagueiros também saem pra roubar.
+
+**Team instructions**
+
+| Fase | Instruções | Custo |
+|---|---|---|
+| Com bola | Passing Directness: More Direct (1) · Pass Reception: Pass Into Space (1) · Build-up Strategy: Bypass Press (0) · Tempo: Higher (1) · Attacking Width: Wider (1) · Dribbling: Encourage (2) · Patience: Hit Early Crosses (1) · Crossing Style: Low Crosses (1) · Supporting Runs: Overlap Both Flanks (1) · Attacking Transition: Counter-Attack (2) · GK Distribution Speed: Distribute Quickly (2) · GK Distribution Target: Flanks (1) | 14 |
+| Sem bola | Line of Engagement: High Press (2) · Defensive Line: Higher (2) · Defensive Line Behaviour: Step Up More (2) · Trigger Press: Much More Often (3) · Defensive Transition: Counter-Press (3) · Pressing Trap: Trap Outside (0) · Tackling: Get Stuck In (1) · Prevent Short GK Distribution: Yes (1) | 14 |
+| **Total** | | **28** |
+
+**Player instructions**
+
+- DM (DM): Positioning: Hold Position (1) — o único do meio que fica, com os dois laterais subindo
+- AMC (SS): Pressing Intensity: Higher (2) — primeira linha de pressão
+- ST (CF): Pressing Intensity: Higher (2) — idem
+
+**Quando usar.** Tática de início contra time do mesmo nível ou mais fraco que gosta de sair jogando pelo chão. Contra time grande continua a `tocaia`. Segurando vitória, os ajustes do manual (2.4). Perdendo, `vertigem`.
+
+**Atenção.** Sem amostra.
+
+1. **Forma sem bola a confirmar na tela.** O ditado pede CM e ponta de linha AM sem bola, e `4-2-4` com dois MC não aparece nos presets extraídos do jogo. Se o jogo não aceitar, usar `4-4-2 2DM` com `DM/SDM`, `BBP/PRDM` e `IF/TWM` nos dois lados.
+2. **Dois `SCB` e nenhum `CCB`.** Os dois zagueiros saltam e só o Sweeper Keeper cobre as costas. Linha nunca em Much Higher. Se levar bola nas costas, o zagueiro mais rápido vira `BPCB/CCB` e a linha desce pra Standard.
+3. **Meio com dois.** Quem passar da primeira linha encontra só o SCM e o PRCM. O `SCM` também está "fora do perfil" no manual (segura, não salta), mas ficou: alguém tem que segurar quando o outro salta.
+
+**Tweaks.** Get Physical contra time técnico (desliga com zagueiro ou volante amarelado). Exploit the Width contra bloco fechado. Swap Wings só pra trocar o duelo dos pontas, porque os dois são IF. Press Aggressively é redundante.
 
 ---
 

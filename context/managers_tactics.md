@@ -185,7 +185,7 @@ Para ele, tweak é o passo mais barato da ordem da 1.4: entra junto com o degrau
 | | Preferidas | Aceitáveis | Nunca |
 |---|---|---|---|
 | **Com bola** | `4-3-3 DM Wide` · `4-2-3-1 DM AM Wide` | `4-2-4 DM Wide` (perseguindo) | Diamante estreito, linha de 5 |
-| **Sem bola** | `4-4-2 2DM` (dois na frente pressionando) · `4-3-3 DM Wide` | `4-4-1-1 2DM` | `5-3-2`, `5-2-2-1` (bloco baixo) |
+| **Sem bola** | `4-4-2 2DM` (dois na frente pressionando) · `4-3-3 DM Wide` | `4-4-1-1 2DM` · `4-2-4` com dois MC (só na `matilha`; confirmar na tela) | `5-3-2`, `5-2-2-1` (bloco baixo) |
 
 São as formas que o jogo sugere para **Gegenpress** (`tactic_presets.json`). **Princípio:** sem bola, pelo menos **dois jogadores na primeira linha de pressão** e a linha alta.
 
