@@ -173,6 +173,10 @@ examples:
   python run_team.py corinthians --config relogio.json --by-formation --no-parse --no-calc \\
       --inf Inj Unr Ine Int Sus -r garro 'yuri alberto'
 
+  # callup: only players with match sharpness 6 or more
+  python run_team.py netherlands --config convocacao_avalanche_vertigem.json --by-formation \\
+      --inf Inj Unr Ine Int Sus --min-sharpness 6
+
   # rest the 4 first-team players with most minutes in the last 14 days
   python run_team.py corinthians --config relogio.json --by-formation --inf Inj Unr Ine Int Sus \\
       --top-load 4 --keep-gk
@@ -239,6 +243,8 @@ def main():
     g.add_argument('--inf', nargs='+', metavar='CODE',
                    help='leave out players with these Inf statuses; for a match: Inj Unr Ine Int Sus '
                         '(Loa Wnt Wtg Rst FtT Fgn are informational)')
+    g.add_argument('--min-sharpness', type=float, metavar='N',
+                   help='leave out players with match sharpness (Shp column) below N, e.g. 6; --keep exempts')
     g.add_argument('--load', nargs='+', metavar='LEVEL',
                    help='leave out players at these match load levels: light medium heavy very-heavy')
     g.add_argument('--sample', type=float, metavar='FRACTION',
@@ -247,7 +253,7 @@ def main():
     g.add_argument('--top-load', type=int, metavar='N',
                    help='rerun without the N first-team players with most minutes in the last 14 days')
     g.add_argument('--of', choices=['first'], default='first', help=argparse.SUPPRESS)
-    g.add_argument('--keep', nargs='+', metavar='NAME', help='never left out by --load/--sample/--top-load')
+    g.add_argument('--keep', nargs='+', metavar='NAME', help='never left out by --load/--sample/--top-load/--min-sharpness')
     g.add_argument('--keep-gk', action='store_true', help='goalkeepers are never left out by --load/--sample/--top-load')
 
     g = p.add_argument_group('output')
@@ -297,6 +303,8 @@ def main():
         raw_args = '--exclude ' + ' '.join(shlex.quote(n) for n in args.raw)
     if args.inf:
         raw_args += ' --inf ' + ' '.join(shlex.quote(c) for c in args.inf)
+    if args.min_sharpness is not None:
+        raw_args += f' --min-sharpness {args.min_sharpness:g}'
     if args.load:
         raw_args += ' --load ' + ' '.join(shlex.quote(l) for l in args.load)
     if args.keep:

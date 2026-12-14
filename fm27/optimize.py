@@ -37,6 +37,26 @@ def players_with_inf(team_name, codes):
     return [(str(n), f"inf:{i}") for n, i in zip(hit['Name'], inf[hit.index])]
 
 
+def players_below_sharpness(team_name, minimum, already, keep):
+    """[(name, 'sharpness:<v>')] for players whose match sharpness is below `minimum`; --keep exempts."""
+    path = Path("data") / team_name / "interim" / "player_demographics.csv"
+    demo = pd.read_csv(path) if path.exists() else pd.DataFrame()
+    if 'Sharpness' not in demo.columns or demo['Sharpness'].isna().all():
+        print(f"Error: no match sharpness in {path}. Rerun the parse step (without --no-parse) "
+              "on an export that has the Shp (Match Sharpness) column.")
+        exit(1)
+    done = set(already)
+    kept = {_fold(n) for n in (keep or [])}
+    shp = pd.to_numeric(demo['Sharpness'], errors='coerce')
+    hit = demo[(shp < minimum) & ~demo['Name'].map(_fold).isin(kept) & ~demo['Name'].str.casefold().isin(done)]
+    label = f"--min-sharpness {minimum:g}"
+    if hit.empty:
+        print(f"{label}: nobody excluded")
+    else:
+        print(f"{label}: excluded {len(hit)}: " + ', '.join(f"{n} ({shp[i]:g})" for i, n in zip(hit.index, hit['Name'])))
+    return [(str(n), f"sharpness:{shp[i]:g}") for i, n in zip(hit.index, hit['Name'])]
+
+
 def _fold(name):
     """Casefolded, accent-free form of a name (single place to swap in smarter name matching)."""
     text = unicodedata.normalize('NFKD', str(name))
@@ -190,6 +210,8 @@ def main():
     p.add_argument('--inf', nargs='+', metavar='CODE',
                    help='Exclude players whose Inf column has any of these codes (e.g. Inj Unr Sus); case-insensitive')
     p.add_argument('--by-formation', action='store_true')
+    p.add_argument('--min-sharpness', type=float, metavar='N',
+                   help='Exclude players with match sharpness (Shp) below N; --keep exempts')
     p.add_argument('--load', nargs='+', metavar='LEVEL',
                    help='Load pool: players whose MatchLoad is one of these (light medium heavy very-heavy)')
     p.add_argument('--keep', nargs='+', metavar='NAME', help='Never excluded by load filters')
@@ -243,6 +265,8 @@ def main():
     exclude((n, '-r') for n in (args.exclude or []))
     if args.inf:
         exclude(players_with_inf(team_name, args.inf))
+    if args.min_sharpness is not None:
+        exclude(players_below_sharpness(team_name, args.min_sharpness, excluded, args.keep))
 
     if args.sample is not None and not 0 <= args.sample <= 1:
         p.error('--sample must be between 0 and 1')

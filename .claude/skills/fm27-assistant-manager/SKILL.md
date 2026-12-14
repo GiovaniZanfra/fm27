@@ -90,6 +90,7 @@ Examples use Corinthians; swap team and config for the others. Tactic configs ar
 | "tá com pênalti de idade?" / "rodou sem hiperparâmetros?" | The `pesos:` line of the run (no extra command) |
 | "pq X ganha de Y?" / "quanto o flair tira do X?" / "atributo ou peso?" | Same flags as the last run (plus its `--seed` if it sampled) `--no-parse --no-calc --explain X Y` |
 | "quem disputa o AMC?" / "qual reserva é quase titular?" | `... --no-parse --no-calc --top AMC` (or `--top DC DM 3`) |
+| "só quem tem match sharpness ≥ 6" | `--min-sharpness 6` (needs the `Shp` column in the export; `--keep` exempts) |
 | "desconta o cansaço" / "pesa a carga sem tirar ninguém" | `--set fatigue_penalty=0.3` (ask the value if he gave none); to count only overload, `--set fatigue_penalty=0.6 fatigue_free_minutes=180` |
 
 ## The pipeline
@@ -97,7 +98,7 @@ Examples use Corinthians; swap team and config for the others. Tactic configs ar
 Run from the repo root with `python` (the `fm24` conda env also works). `python run_team.py --help` lists every flag with examples.
 
 ```bash
-python run_team.py <team> --config <file>.json --by-formation [--no-parse --no-calc] [-r NAME...] [--inf CODE...] [--load LEVEL...] [--keep NAME...] [--keep-gk] [--sample F --seed N] [--top-load N] [--set K=V...] [--mult 'Name=W'...] [--no-mult] [--date LABEL] [--no-ingest] [--brief] [--explain NAME...] [--top POS... [N]]
+python run_team.py <team> --config <file>.json --by-formation [--no-parse --no-calc] [-r NAME...] [--inf CODE...] [--min-sharpness N] [--load LEVEL...] [--keep NAME...] [--keep-gk] [--sample F --seed N] [--top-load N] [--set K=V...] [--mult 'Name=W'...] [--no-mult] [--date LABEL] [--no-ingest] [--brief] [--explain NAME...] [--top POS... [N]]
 ```
 
 - `--config` is a bare filename inside `configs/<team>/`. There is no usable default, so always pass it.

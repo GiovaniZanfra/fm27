@@ -933,6 +933,10 @@ def parse_raw_data(team_name: str, date: str = None):
     dem['MediaHandling'] = merged_df[media_col] if (media_col and media_col in merged_df.columns) else pd.NA
     # Inf: the status icon column (Inj, Unr, Sus, Loa...); read by the optimizer's --inf filter.
     dem['Inf'] = merged_df['Inf'] if 'Inf' in merged_df.columns else pd.NA
+    # Sharpness: match sharpness (the export's 'Shp' or 'Match Sharpness' column); read by --min-sharpness.
+    shp_col = next((c for c in ('Shp', 'Match Sharpness', 'Sharpness') if c in merged_df.columns), None)
+    dem['Sharpness'] = (pd.to_numeric(merged_df[shp_col].astype(str).str.extract(r'(\d+(?:\.\d+)?)')[0], errors='coerce')
+                        if shp_col else pd.NA)
     load = _parse_match_load_series(merged_df['Match Load']) if 'Match Load' in merged_df.columns else None
     for col in ('MatchLoad', 'MatchLoadGames', 'MatchLoadMinutes', 'MatchLoadMinutesMax'):
         dem[col] = load[col] if load is not None else pd.NA
