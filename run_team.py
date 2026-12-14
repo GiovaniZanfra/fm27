@@ -194,6 +194,10 @@ examples:
   # tilt close calls towards rested players: 0.3 points off per 90 min played in the last 14 days
   python run_team.py corinthians --config relogio.json --by-formation --set fatigue_penalty=0.3
 
+  # penalize only overload: the first 180 min of those 14 days (one match a week) are free
+  python run_team.py corinthians --config relogio.json --by-formation \\
+      --set fatigue_penalty=0.6 fatigue_free_minutes=180
+
 Each run prints the export it used and a `pesos:` line with the hyperparameters it applied, and writes
 data/<team>/teams/<config>/run.json (export, effective config, every exclusion with its reason, seed,
 command, and each slot score of teams 1-2 split into its parts).
@@ -222,7 +226,8 @@ def main():
                    help='save teams in data/<team>/teams/<config name>/ (always pass it)')
     g.add_argument('--set', nargs='+', metavar='KEY=VALUE', dest='set_items',
                    help='override a config value for this run only: ip_weight, age_penalty, age_threshold, arabic_penalty, '
-                        'fatigue_penalty (points off per 90 min in the last 14 days; goalkeepers exempt)')
+                        'fatigue_penalty (points off per 90 min in the last 14 days; goalkeepers exempt), '
+                        'fatigue_free_minutes (minutes of those 14 days that cost nothing; default 0)')
     g.add_argument('--mult', nargs='+', metavar='NAME=WEIGHT',
                    help="set a multiplier for this run only, e.g. 'Last 5 Games=0.1' 'Flair=0' (0 removes it)")
     g.add_argument('--no-mult', action='store_true',

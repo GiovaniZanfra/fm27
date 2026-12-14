@@ -90,7 +90,7 @@ Examples use Corinthians; swap team and config for the others. Tactic configs ar
 | "tá com pênalti de idade?" / "rodou sem hiperparâmetros?" | The `pesos:` line of the run (no extra command) |
 | "pq X ganha de Y?" / "quanto o flair tira do X?" / "atributo ou peso?" | Same flags as the last run (plus its `--seed` if it sampled) `--no-parse --no-calc --explain X Y` |
 | "quem disputa o AMC?" / "qual reserva é quase titular?" | `... --no-parse --no-calc --top AMC` (or `--top DC DM 3`) |
-| "desconta o cansaço" / "pesa a carga sem tirar ninguém" | `--set fatigue_penalty=0.3` (ask the value if he gave none) |
+| "desconta o cansaço" / "pesa a carga sem tirar ninguém" | `--set fatigue_penalty=0.3` (ask the value if he gave none); to count only overload, `--set fatigue_penalty=0.6 fatigue_free_minutes=180` |
 
 ## The pipeline
 
@@ -109,8 +109,8 @@ python run_team.py <team> --config <file>.json --by-formation [--no-parse --no-c
   - `--sample F` excludes a random fraction F of the players the load filter would remove. Every `--sample` run prints its seed; report it (`--seed N` reproduces the draw).
   - `--top-load N` excludes the N first-team players with the most minutes in the window and reruns; combine with `--keep-gk`.
 - Per-run config tweaks, in memory only (the file is never rewritten; the run prints an `overrides:` line). Never copy a config with sed for a one-off tweak.
-  - `--set ip_weight=0.7 age_penalty=0.3` (also `age_threshold`, `arabic_penalty`, `fatigue_penalty`).
-  - `fatigue_penalty=k` takes k points off per 90 minutes played in the Match Load window (last 14 days); goalkeepers are exempt (FM rates their load lower: 360 min is Medium for a keeper). Default 0. It tilts close calls towards rested players and never excludes anyone, so it complements `--load`/`--sample`/`--top-load`, which stay the way to rest players.
+  - `--set ip_weight=0.7 age_penalty=0.3` (also `age_threshold`, `arabic_penalty`, `fatigue_penalty`, `fatigue_free_minutes`).
+  - `fatigue_penalty=k` takes k points off per 90 minutes played in the Match Load window (last 14 days); goalkeepers are exempt (FM rates their load lower: 360 min is Medium for a keeper). Default 0. It tilts close calls towards rested players and never excludes anyone, so it complements `--load`/`--sample`/`--top-load`, which stay the way to rest players. `fatigue_free_minutes=N` (default 0) ignores the first N of those minutes, so only overload counts (180 = one match a week). Suggested starting point: 0.6 with 180; it is a calibration, not a game value. Both use the Match Load minutes, not the export's `Fatigue` column (empty), and cannot tell recent minutes from old ones.
   - `--mult 'Last 5 Games=0.1' 'Flair=0'` sets a multiplier; 0 removes it. A name matching no column stops the run.
   - `--no-mult` clears the config's multipliers first (attributes only), then applies any `--mult`.
 - Every run prints a `pesos:` line with the hyperparameters it actually used (config file, `ip_weight`, age penalty and threshold, fatigue, every multiplier including the zeros). Read it instead of opening the config.

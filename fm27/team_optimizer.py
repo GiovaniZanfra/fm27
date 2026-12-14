@@ -51,7 +51,8 @@ class TeamOptimizer:
     def __init__(self, scores_df: pd.DataFrame, positions_df: pd.DataFrame, exclude_players: List[str] = None,
                  age_penalty: float = 0.0, age_threshold: int = 30,
                  multipliers: Dict[str, float] = None, arabic_penalty: float = 0.0,
-                 ip_weight: float = 0.5, fatigue_penalty: float = 0.0):
+                 ip_weight: float = 0.5, fatigue_penalty: float = 0.0,
+                 fatigue_free_minutes: float = 0.0):
         self.scores_df = scores_df
         self.positions_df = positions_df
         self.selected_players = set()
@@ -61,6 +62,10 @@ class TeamOptimizer:
         self.arabic_penalty = float(arabic_penalty or 0.0)
         # Points off per 90 minutes played in the Match Load window (last 14 days); goalkeepers exempt.
         self.fatigue_penalty = float(fatigue_penalty or 0.0)
+        # Minutes in that window that cost nothing; only the excess is penalized.
+        self.fatigue_free_minutes = float(fatigue_free_minutes or 0.0)
+        if self.fatigue_free_minutes < 0:
+            raise ValueError(f"fatigue_free_minutes must be 0 or more, got {self.fatigue_free_minutes}")
         # Weight of the in-possession role when a slot also has an OOP role.
         self.ip_weight = float(ip_weight)
         if not 0.0 <= self.ip_weight <= 1.0:
@@ -109,7 +114,7 @@ class TeamOptimizer:
         if self.fatigue_penalty and 'MatchLoadMinutes' in row.index and str(row.get('IsGK')).casefold() != 'true':
             minutes = _num(row['MatchLoadMinutes'])
             if minutes:
-                fatigue = -self.fatigue_penalty * minutes / 90
+                fatigue = -self.fatigue_penalty * max(0, minutes - self.fatigue_free_minutes) / 90 + 0.0  # no '-0.00'
                 total = total + fatigue
         mult = {}
         for col, weight in self.multipliers.items():
@@ -283,6 +288,7 @@ def load_scoring(team_name: str, config: dict, strict_mult_keys=(), warn: bool =
         "age_threshold": int(cfg_age_threshold) if cfg_age_threshold is not None else 30,
         "arabic_penalty": float(config.get("arabic_penalty") or 0.0),
         "fatigue_penalty": float(config.get("fatigue_penalty") or 0.0),
+        "fatigue_free_minutes": float(config.get("fatigue_free_minutes") or 0.0),
         "ip_weight": float(config.get("ip_weight", 0.5)),
     }
 

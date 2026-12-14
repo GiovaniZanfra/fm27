@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import pytest
 
-from fm27.explain import Explainer
+from fm27.explain import Explainer, knobs_line
 from fm27.team_optimizer import PositionRequirement, TeamOptimizer, optimize_teams
 
 PLAYERS = ["Keeper", "Old Pro", "Kid", "Tired Star", "Bench Guy"]
@@ -45,15 +45,17 @@ def frames():
     return scores, positions
 
 
-def optimizer():
+def optimizer(**overrides):
     scores, positions = frames()
     mults = {"Positioning_Normalized": 0.15, "Av_Rat_Normalized": 0.3, "Flair_Normalized": -0.08}
-    return TeamOptimizer(scores, positions, [], age_penalty=0.2, age_threshold=29, multipliers=mults,
-                         ip_weight=0.7, fatigue_penalty=0.3)
+    settings = {"age_penalty": 0.2, "age_threshold": 29, "multipliers": mults, "ip_weight": 0.7,
+                "fatigue_penalty": 0.3, **overrides}
+    return TeamOptimizer(scores, positions, [], **settings)
 
 
-def test_parts_add_up_to_total():
-    opt = optimizer()
+@pytest.mark.parametrize("free", [0, 180])
+def test_parts_add_up_to_total(free):
+    opt = optimizer(fatigue_free_minutes=free)
     for name in PLAYERS:
         for slot in FORMATION:
             req = PositionRequirement(slot["position"], slot["role"], slot.get("role_oop"))
@@ -78,6 +80,39 @@ def test_goalkeeper_exempt_from_fatigue_and_ineligible_is_none():
     assert opt.components("Keeper", PositionRequirement("ST", "Centre_Forward")) is None
     no_load = opt.components("Bench Guy", PositionRequirement("ST", "Centre_Forward"))
     assert no_load["fatigue"] == 0.0  # no Match Load data: no penalty
+
+
+@pytest.mark.parametrize("name, minutes", [("Old Pro", 90), ("Kid", 14), ("Tired Star", 270)])
+def test_no_fatigue_allowance_is_the_plain_formula(name, minutes):
+    req = PositionRequirement("ST", "Centre_Forward")
+    c = optimizer(fatigue_free_minutes=0).components(name, req)
+    assert c["fatigue"] == -0.3 * minutes / 90  # exact
+    assert c == optimizer().components(name, req)  # 0 is the default
+
+
+@pytest.mark.parametrize("free, expected", [(300, 0.0), (270, 0.0), (180, -0.3 * 90 / 90)])
+def test_fatigue_counts_only_minutes_above_the_allowance(free, expected):
+    """Tired Star has 270 minutes: below, at and above the allowance."""
+    c = optimizer(fatigue_free_minutes=free).components("Tired Star", PositionRequirement("ST", "Centre_Forward"))
+    assert c["fatigue"] == pytest.approx(expected)
+    assert f"{c['fatigue']:+.2f}" != "-0.00"
+
+
+def test_fatigue_allowance_keeps_goalkeepers_and_missing_minutes_exempt():
+    opt = optimizer(fatigue_free_minutes=180)
+    assert opt.components("Keeper", PositionRequirement("GK", "Goalkeeper", "Goalkeeper_OOP"))["fatigue"] == 0.0
+    assert opt.components("Bench Guy", PositionRequirement("ST", "Centre_Forward"))["fatigue"] == 0.0
+
+
+def test_negative_fatigue_allowance_is_rejected():
+    with pytest.raises(ValueError, match="fatigue_free_minutes"):
+        optimizer(fatigue_free_minutes=-1)
+
+
+def test_fatigue_label_shows_the_allowance_only_when_set():
+    config = {"fatigue_penalty": 0.6}
+    assert "| fadiga 0.6/90min |" in knobs_line("x.json", config)
+    assert "| fadiga 0.6/90min acima de 180 |" in knobs_line("x.json", {**config, "fatigue_free_minutes": 180})
 
 
 def test_lineup_score_is_components_total():

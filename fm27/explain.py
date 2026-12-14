@@ -30,8 +30,9 @@ def knobs_line(config_name, config):
     age_p = float(config.get('age_penalty') or 0)
     age = f"idade {_g(age_p)}" + (f" acima de {config.get('age_threshold', 30)}" if age_p else "")
     fat = float(config.get('fatigue_penalty') or 0)
+    free = float(config.get('fatigue_free_minutes') or 0)
     parts = [f"config {config_name}", f"ip_weight {_g(float(config.get('ip_weight', 0.5)))}", age,
-             f"fadiga {_g(fat)}" + ("/90min" if fat else "")]
+             f"fadiga {_g(fat)}" + ("/90min" if fat else "") + (f" acima de {_g(free)}" if fat and free else "")]
     if config.get('arabic_penalty'):
         parts.append(f"arabic {_g(float(config['arabic_penalty']))}")
     mults = config.get('multipliers') or {}
@@ -98,7 +99,8 @@ class Explainer:
         if s['age_penalty']:
             rows.append((f"idade {_g(s['age_penalty'])}/ano >{s['age_threshold']}", lambda c: f"{c['age']:+.2f}"))
         if s['fatigue_penalty']:
-            rows.append((f"fadiga {_g(s['fatigue_penalty'])}/90min", lambda c: f"{c['fatigue']:+.2f}"))
+            free = f" >{_g(s['fatigue_free_minutes'])}" if s['fatigue_free_minutes'] else ""
+            rows.append((f"fadiga {_g(s['fatigue_penalty'])}/90min{free}", lambda c: f"{c['fatigue']:+.2f}"))
         if s['arabic_penalty']:
             rows.append(("arabic", lambda c: f"{c['arabic']:+.2f}"))
         for col, weight in s['multipliers'].items():
