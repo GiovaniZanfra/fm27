@@ -745,6 +745,26 @@ Complexidade das roles: 16 com bola, 5 sem bola.
 
 **Tweaks.** Sem Press Aggressively nem Urgency: a tática já tem tudo (High Press, Much Higher, Much More Often, Counter-Press, Tempo Higher). Swap Wings se os pontas sumirem. Depois dos 80', perdendo por 1 ou 2: Throw the Kitchen Sink. Acréscimos, escanteio ou falta perto da área: Goalkeeper Up for Set Pieces, desligando no lance seguinte.
 
+### 3.4 `bolero`
+
+Base: "Asymmetric Block FM27 | 4-2-3-1 | Mid Block + Counter-Press" (fmscout), editada pelo Duarte no Leeds em 15/12/2026, com três alterações. Config: `configs/leeds/bolero.json` (mesmos pesos do `tango`). As outras três táticas também têm config no Leeds (`configs/leeds/`).
+
+- **Forma com bola:** `4-2-3-1` assimétrico, vira 3-2-5 (IFB por dentro, AWB dando a largura pela esquerda)
+- **Forma sem bola:** `4-4-1-1`, mid block
+
+**Roles (IP/OOP):** GK/GK · DR IFB/HFB · DC CB/SCB · DC BPCB/CCB · DM BBM/SDM · DM DLP/WCDM · WBL AWB/FB · AMR WF/WM · AMC AP/COAM · AML IF/WM · ST CF/CF
+
+**Com bola:** Passing Directness: Shorter · Attacking Width: Wider · Attacking Transition: Counter-Attack · Creative Freedom: More Expressive · Patience: Work Ball Into Box · Distribution: Full-Backs · Goal Kicks: Short · resto neutro.
+
+**Sem bola:** Trigger Press: More Often · Defensive Transition: Regroup · Tackling: Stay On Feet · GK Distribution: sem Short · resto neutro.
+
+**O que mudou da original pra virar Duarte (3 mudanças):**
+1. AMC `AM/TAM` → `AP/COAM`: o 10 cria com bola e fica de outlet sem ela. Marcar o volante (`TAM`) é fora do perfil dele.
+2. Creative Freedom: Balanced → **More Expressive**: é a instrução assinatura dele.
+3. Defensive Transition: Counter-Press → **Regroup**: a base dele é reagrupar. Counter-Press só no empate travado depois dos 60' ou perdendo, como no `tango`.
+
+**Fora do perfil que ficou:** `HFB` no DR (é o que segura a linha de 3 assimétrica) e o `CF/CF` sem um 9 que recua. São o desenho da tática original.
+
 ---
 
 ## 4. Luiz "Casca" Ferreira

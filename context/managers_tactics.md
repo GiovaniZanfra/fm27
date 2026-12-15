@@ -266,7 +266,7 @@ As táticas dele já vêm no máximo de pressão e velocidade (`vertigem` com tu
 
 | | Preferidas | Aceitáveis | Nunca |
 |---|---|---|---|
-| **Com bola** | `4-2-3-1 DM AM Wide` · `4-3-3 DM Wide` | `4-2-4 DM Wide` (perdendo tarde) · `4-4-2 Diamond Narrow` | Linha de 5 |
+| **Com bola** | `4-2-3-1 DM AM Wide` · `4-3-3 DM Wide` | `4-2-4 DM Wide` (perdendo tarde) · `4-4-2 Diamond Narrow` · `4-2-3-1` assimétrico que vira 3-2-5 (só no `bolero`) | Linha de 5 |
 | **Sem bola** | `4-4-1-1 2DM` (o 10 fica de outlet) · `4-1-4-1 DM` | `4-3-3 DM Wide` · `4-4-2 2DM` (perdendo tarde, com `4-2-4` com bola) | `5-3-2`, `5-2-3` como base |
 
 **Princípio:** com bola, **três criadores** em zonas diferentes (DM, meia, ponta ou 9 que recua). Sem bola, ele não engessa: forma simples, poucas instruções e alguém sempre pronto pro contra-ataque.
@@ -277,7 +277,7 @@ As táticas dele já vêm no máximo de pressão e velocidade (`vertigem` com tu
 |---|---|---|---|
 | **GK** | `BPGK/GK` (2+1) | `GK/GK` | `NNGK` |
 | **DC** | `BPCB/CB` (2+0) + `CB/CCB` (1+1) | `BPCB/CCB` | `NNCB` (chutão é contra a ideia) |
-| **DL/DR** | `WB/FB` (0+0) · `IWB/FB` (2+0) | `PWB/FB` (3+0), lateral técnico | `HFB` como padrão |
+| **DL/DR** | `WB/FB` (0+0) · `IWB/FB` (2+0) | `PWB/FB` (3+0), lateral técnico · `IFB/HFB` + `AWB/FB` na esquerda (só no `bolero`, a linha de 3 assimétrica) | `HFB` como padrão |
 | **DM** | `DLP/SDM` (1+1) · `BBP/DM` (3+0) | `DM/SDM` com DLP do lado | `HB`, `DDM` (estrutura demais) |
 | **MC** | `CHM/CM` (1+0), o mezzala · `MP/CM` (2+0) | `AP/CM` (2+0) | `SCM` como padrão |
 | **AMC** | `AP/COAM` (2+1) · `FR/COAM` (3+1) | `SS/SOAM` (1+2) | `AM/TAM` (marcar o volante não é com ele) |
