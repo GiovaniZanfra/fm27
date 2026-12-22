@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .managers import GROUP_OF
 from .display import pos_rank, role_sigla, slot_siglas
 from .team_optimizer import METRIC_COLUMN_MAP, PositionRequirement, TeamOptimizer, load_scoring
 
@@ -35,6 +36,9 @@ def knobs_line(config_name, config):
              f"fadiga {_g(fat)}" + ("/90min" if fat else "") + (f" acima de {_g(free)}" if fat and free else "")]
     if config.get('arabic_penalty'):
         parts.append(f"arabic {_g(float(config['arabic_penalty']))}")
+    if config.get('manager'):
+        weight = config.get('manager_weight')
+        parts.append(f"perfil {config['manager']}" + (f" x{_g(float(weight))}" if weight not in (None, 1) else ""))
     mults = config.get('multipliers') or {}
     parts.append("mult " + (', '.join(f"{k} {_g(float(w))}" for k, w in mults.items()) if mults else "nenhum"))
     return "pesos: " + " | ".join(parts)
@@ -88,7 +92,11 @@ class Explainer:
             w = self.settings['ip_weight']
             rows.append((f"sem bola {role_sigla(REPO, req.role_oop, 'oop')}", lambda c: f"{c['oop']:.2f}"))
             rows.append((f"mistura {_g(w)}/{_g(round(1 - w, 4))}", lambda c: f"{c['blend']:.2f}"))
-        rows.append(("+ ajustes", lambda c: f"{c['total'] - c['blend']:+.2f}"))
+        for attr, weight in self.settings['manager_profile'].get(GROUP_OF.get(req.position), {}).items():
+            rows.append((f"{attr} {_g(round(weight, 4))}/pt",
+                         lambda c, attr=attr, weight=weight:
+                         f"{c['manager'][attr]:+.2f} ({c['manager'][attr] / weight:+.1f} pt)"))
+        rows.append(("+ ajustes", lambda c: f"{_general(c):+.2f}"))
         rows.append(("Total", lambda c: f"{c['total']:.2f}"))
         return rows
 
@@ -108,7 +116,7 @@ class Explainer:
                 rows.append((f"{mult_label(col)} {_g(weight)}",
                              lambda c, col=col, weight=weight:
                              f"{c['mult'].get(col, 0.0):+.2f} (z {c['mult'].get(col, 0.0) / weight:+.1f})"))
-        rows.append(("soma", lambda c: f"{c['total'] - c['blend']:+.2f}"))
+        rows.append(("soma", lambda c: f"{_general(c):+.2f}"))
         return rows
 
     # output ----------------------------------------------------------------
@@ -164,7 +172,7 @@ class Explainer:
             head += ["atributos", "forma", "onde"]
             table = [head]
             for i, (name, c) in enumerate(cand[:n], start=1):
-                attrs = sum(v for col, v in c['mult'].items() if col not in FORM_COLS)
+                attrs = sum(v for col, v in c['mult'].items() if col not in FORM_COLS) + sum(c['manager'].values())
                 form = sum(v for col, v in c['mult'].items() if col in FORM_COLS)
                 row = [str(i), name, f"{c['total']:.2f}", f"{c['total'] - best:+.2f}", f"{c['blend']:.2f}"]
                 if s['age_penalty']:
@@ -192,12 +200,19 @@ class Explainer:
                 req = PositionRequirement(r.Position, r.Role, r.Role_OOP if isinstance(r.Role_OOP, str) and r.Role_OOP else None)
                 c = self.opt.components(r.Name, req)
                 if c is not None:
-                    c = {**{k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items() if k != 'mult'},
-                         'mult': {mult_label(col): round(v, 3) for col, v in c['mult'].items()}}
+                    c = {**{k: (round(v, 3) if isinstance(v, float) else v) for k, v in c.items()
+                            if k not in ('mult', 'manager')},
+                         'mult': {mult_label(col): round(v, 3) for col, v in c['mult'].items()},
+                         'manager': {attr: round(v, 3) for attr, v in c['manager'].items()}}
                 rows.append({'pos': r.Position, 'name': r.Name, 'role': r.Role, 'role_oop': r.Role_OOP or None,
                              'components': c})
             out.append(rows)
         return out
+
+
+def _general(c):
+    """Adjustments that do not depend on the slot: everything but the role scores and the manager's profile."""
+    return c['total'] - c['blend'] - sum(c['manager'].values())
 
 
 def _lead_number(text):

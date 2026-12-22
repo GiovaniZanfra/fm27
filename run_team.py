@@ -231,11 +231,12 @@ def main():
     g.add_argument('--set', nargs='+', metavar='KEY=VALUE', dest='set_items',
                    help='override a config value for this run only: ip_weight, age_penalty, age_threshold, arabic_penalty, '
                         'fatigue_penalty (points off per 90 min in the last 14 days; goalkeepers exempt), '
-                        'fatigue_free_minutes (minutes of those 14 days that cost nothing; default 0)')
+                        'fatigue_free_minutes (minutes of those 14 days that cost nothing; default 0), '
+                        'manager_weight (scales the manager\'s per-position attributes; 1 = normal, 0 = off)')
     g.add_argument('--mult', nargs='+', metavar='NAME=WEIGHT',
                    help="set a multiplier for this run only, e.g. 'Last 5 Games=0.1' 'Flair=0' (0 removes it)")
     g.add_argument('--no-mult', action='store_true',
-                   help='drop all config multipliers (attributes only), then apply any --mult')
+                   help='drop all config multipliers and the manager profile (role scores only), then apply any --mult')
 
     g = p.add_argument_group('exclusions')
     g.add_argument('-r', '--raw', nargs='+', metavar='NAME',

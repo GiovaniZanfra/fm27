@@ -50,7 +50,7 @@ Escolhas feitas na tela de criação do técnico (Head Coach Creation) e a hist�
 
 **Duarte:** idade pesa muito — pace e drible caem forte depois dos 30; evitar veteranos em roles-chave.
 
-**Scoring:** a função do Giovani pesa os atributos top, penaliza Flair > 13 e usa OtB no lugar de Pos pros atacantes. A do Duarte pesa forte Technique, Vision, Dribbling, Flair, Acceleration.
+**Scoring (tier list, `manager_fit.py`; não é o que escala o time):** a função do Giovani pesa os atributos top, penaliza Flair > 13 e usa OtB no lugar de Pos pros atacantes. A do Duarte pesa forte Technique, Vision, Dribbling, Flair, Acceleration.
 
 **Regras de formação:**
 - Nomes de formação sempre em minúsculo; variantes de role relevantes ganham versão (ex: `<nome> v2`).
@@ -59,6 +59,27 @@ Escolhas feitas na tela de criação do técnico (Head Coach Creation) e a hist�
 **Tiers de transferência:** Tier 1 = Evito vender · Tier 2 = Negocio · Tier 3 = Vejo ofertas · Tier 4 = Procuro vender.
 
 Ao sugerir roles ou mudança de formação, ler o perfil do técnico (abaixo) e `managers_tactics.md`.
+
+### Atributos por posição (perfil do técnico)
+
+Desde 21/12/2026 os atributos do técnico não são mais multiplicadores gerais. Cada um tem 2 ou 3 atributos por posição em `fm27/manager_profiles.json`, e a config só diz qual perfil usar (`"manager": "giovani"`).
+
+| Posição | Giovani | Keller | Duarte | Casca |
+|---|---|---|---|---|
+| GK | Posicionamento, Decisões, Concentração | Saída do Gol, Aceleração, Bravura | Passe, Primeiro Toque, Excentricidade | Alcance Aéreo, Concentração, Liderança |
+| DC | Posicionamento, Decisões, Concentração | Ritmo, Agressividade, Ritmo de Trabalho | Técnica, Visão, Drible | Cabeceio, Impulsão, Concentração |
+| Laterais (DL DR WBL WBR) | Posicionamento, Decisões, Concentração | Ritmo de Trabalho, Ritmo, Resistência | Técnica, Drible, Flair | Impulsão, Concentração, Cabeceio |
+| DM | Decisões, Posicionamento, Concentração | Ritmo de Trabalho, Agressividade, Ritmo | Visão, Técnica, Drible | Concentração, Cabeceio, Força |
+| MC | Decisões, Posicionamento, Trabalho de Equipe | Resistência, Ritmo de Trabalho, Aceleração | Visão, Drible, Técnica | Trabalho de Equipe, Força, Cabeceio |
+| AMC | Decisões, Trabalho de Equipe, Flair (negativo) | Ritmo de Trabalho, Aceleração, Agressividade | Visão, Flair, Drible | Trabalho de Equipe, Ritmo de Trabalho, Força |
+| Lados (ML MR AML AMR) | Decisões, Trabalho de Equipe, Concentração | Ritmo, Ritmo de Trabalho, Resistência | Drible, Flair, Visão | Trabalho de Equipe, Cruzamento, Concentração |
+| ST | Sem Bola, Decisões, Trabalho de Equipe | Ritmo de Trabalho, Ritmo, Agressividade | Técnica, Visão, Flair | Cabeceio, Impulsão, Trabalho de Equipe |
+
+- **Pesos:** 0.10, 0.08 e 0.06, na ordem da tabela (o Flair do AMC do Giovani é -0.06). Valem em pontos do slot por ponto de atributo acima da média de quem joga naquela posição no elenco. Um DC com Cabeceio 2 pontos acima da média dos DCs ganha +0.20 com o Casca.
+- **Por que a média da posição:** com a média do elenco inteiro, os volantes ganhavam bônus com o Giovani e os zagueiros com o Casca só por serem volantes e zagueiros.
+- **Critério de escolha:** as marcas do técnico (top 5 e hard gates) vêm primeiro, mesmo quando a role da posição já pede o atributo: o perfil reforça esse peso de propósito (decisão do usuário, 21/12/2026). Não existe trava contra isso.
+- **Intensidade:** `manager_weight` na config ou `--set manager_weight=2` (1 é o normal, 0 desliga).
+- `multipliers` fica só com a forma (abaixo). Um atributo passado em `--mult` continua geral, com z do elenco inteiro, e soma ao perfil.
 
 ### Hiperparâmetros de forma (multipliers)
 
