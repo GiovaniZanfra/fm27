@@ -8,6 +8,9 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
+from .managers import GROUP_OF, POSITION_GROUPS, load_profile
+from .parse_raw import _parse_attr_value
+
 # Maps human-friendly config keys to pre-normalized column names in performance.csv.
 # For raw attribute names (e.g. "Stamina") the resolver tries "{key}_Normalized" directly.
 METRIC_COLUMN_MAP: Dict[str, str] = {
@@ -52,7 +55,8 @@ class TeamOptimizer:
                  age_penalty: float = 0.0, age_threshold: int = 30,
                  multipliers: Dict[str, float] = None, arabic_penalty: float = 0.0,
                  ip_weight: float = 0.5, fatigue_penalty: float = 0.0,
-                 fatigue_free_minutes: float = 0.0):
+                 fatigue_free_minutes: float = 0.0,
+                 manager_profile: Dict[str, Dict[str, float]] = None):
         self.scores_df = scores_df
         self.positions_df = positions_df
         self.selected_players = set()
@@ -75,6 +79,22 @@ class TeamOptimizer:
         # Row lookup by name (names are unique: the parser numbers homonyms).
         self._rows = scores_df.drop_duplicates('Name').set_index('Name', drop=False)
         self._pos = positions_df.drop_duplicates('Name').set_index('Name')
+        # {position group: {attribute: weight per attribute point}}; raw values are in '<attribute>_Attr'.
+        self.manager_profile = manager_profile or {}
+        self._group_means = self._profile_means()
+
+    def _profile_means(self) -> Dict[str, Dict[str, float]]:
+        """Average of each profile attribute among the squad players eligible for the position group."""
+        means = {}
+        for group, attrs in self.manager_profile.items():
+            missing = [a for a in attrs if f"{a}_Attr" not in self._rows.columns]
+            if missing:
+                raise ValueError(f"Manager profile attributes not in the export: {', '.join(missing)}")
+            cols = [c for c in POSITION_GROUPS[group] if c in self._pos.columns]
+            eligible = self._pos.index[self._pos[cols].eq(True).any(axis=1)]
+            rows = self._rows.loc[self._rows.index.isin(eligible)]
+            means[group] = {a: rows[f"{a}_Attr"].mean() for a in attrs}
+        return means
 
     def check_requirements(self, requirements: List[PositionRequirement]):
         for req in requirements:
@@ -89,7 +109,8 @@ class TeamOptimizer:
 
         This is the only place a slot score is computed: optimize_team ranks on `total`, and
         --explain / --top print these same parts. Keys: ip, oop (None without an OOP role),
-        blend, age, arabic, fatigue, mult {column: weight * z}, total."""
+        blend, age, arabic, fatigue, mult {column: weight * z}, manager {attribute: weight * points
+        above the position group's average}, total."""
         if name not in self._rows.index or name not in self._pos.index:
             return None
         if self._pos.at[name, req.position] != True:  # noqa: E712 (column may hold numpy bools)
@@ -122,8 +143,15 @@ class TeamOptimizer:
                 continue
             mult[col] = weight * (_num(row[col]) or 0.0)
             total = total + mult[col]
+        manager = {}
+        group = GROUP_OF.get(req.position)
+        for attr, weight in self.manager_profile.get(group, {}).items():
+            value = _num(row[f"{attr}_Attr"])
+            manager[attr] = 0.0 if value is None else weight * float(value - self._group_means[group][attr])
+            total = total + manager[attr]
         return {'ip': float(ip), 'oop': None if oop is None else float(oop), 'blend': float(blend),
-                'age': age, 'arabic': arabic, 'fatigue': fatigue, 'mult': mult, 'total': float(total)}
+                'age': age, 'arabic': arabic, 'fatigue': fatigue, 'mult': mult,
+                'manager': manager, 'total': float(total)}
 
     def optimize_team(self, requirements: List[PositionRequirement]) -> pd.DataFrame:
         """
@@ -282,6 +310,15 @@ def load_scoring(team_name: str, config: dict, strict_mult_keys=(), warn: bool =
         except Exception:
             print(f"Warning: failed to read performance data from {performance_path}")
 
+    # raw attributes the manager's profile compares inside each position group
+    manager_weight = config.get("manager_weight")
+    profile = load_profile(config.get("manager"), 1.0 if manager_weight is None else float(manager_weight))
+    if profile:
+        attr_df = pd.read_csv(data_dir / team_name / "interim" / "attributes.csv").drop_duplicates("Name")
+        wanted = sorted({a for attrs in profile.values() for a in attrs} & set(attr_df.columns))
+        raw = pd.DataFrame({f"{a}_Attr": attr_df[a].map(_parse_attr_value) for a in wanted})
+        scores_df = scores_df.merge(raw.assign(Name=attr_df["Name"]), on="Name", how="left")
+
     cfg_age_threshold = config.get("age_threshold")
     settings = {
         "age_penalty": float(config.get("age_penalty") or 0.0),
@@ -290,6 +327,7 @@ def load_scoring(team_name: str, config: dict, strict_mult_keys=(), warn: bool =
         "fatigue_penalty": float(config.get("fatigue_penalty") or 0.0),
         "fatigue_free_minutes": float(config.get("fatigue_free_minutes") or 0.0),
         "ip_weight": float(config.get("ip_weight", 0.5)),
+        "manager_profile": profile,
     }
 
     # resolve multiplier keys → actual column names

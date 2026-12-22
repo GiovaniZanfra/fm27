@@ -306,7 +306,11 @@ def main():
             quiet=args.brief,
         )
 
-    teams = run(excluded)
+    try:
+        teams = run(excluded)
+    except ValueError as e:  # bad role, position or manager profile
+        print(f"Error: {e}")
+        exit(1)
     if args.top_load and teams:
         exclude(players_by_top_load(
             demo, teams[0]['Name'].tolist(), args.top_load, excluded, args.keep, args.keep_gk))

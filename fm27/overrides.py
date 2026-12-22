@@ -8,6 +8,7 @@ SCALAR_KEYS = {
     'arabic_penalty': float,
     'fatigue_penalty': float,  # points off per 90 min played in the last 14 days (Match Load); GKs exempt
     'fatigue_free_minutes': float,  # minutes in that window that cost nothing; only the excess is penalized
+    'manager_weight': float,  # scales the manager's per-position profile (1 = as written, 0 = off)
 }
 
 
@@ -62,6 +63,8 @@ def effective_config(base, overrides):
     if not overrides:
         return cfg
     cfg.update(overrides['scalars'])
+    if overrides['no_mult']:
+        cfg.pop('manager', None)  # attributes only: no per-position profile either
     mults = {} if overrides['no_mult'] else dict(cfg.get('multipliers') or {})
     for name, weight in overrides['mult'].items():
         # an override of an existing key replaces it whatever the case ('av rat' -> 'Av Rat')
@@ -84,6 +87,8 @@ def describe_overrides(base, effective):
     for key in SCALAR_KEYS:
         if base.get(key) != effective.get(key):
             parts.append(f"{key} {_fmt(base.get(key))} -> {_fmt(effective.get(key))}")
+    if base.get('manager') != effective.get('manager'):
+        parts.append(f"manager {base.get('manager')} -> {effective.get('manager') or '(removed)'}")
     old, new = base.get('multipliers') or {}, effective.get('multipliers') or {}
     for name in dict.fromkeys([*old, *new]):
         a, b = old.get(name) or None, new.get(name) or None  # weight 0 == absent

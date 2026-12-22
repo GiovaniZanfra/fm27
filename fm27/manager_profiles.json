@@ -1,0 +1,42 @@
+{
+    "giovani": {
+        "GK":  {"Positioning": 0.10, "Decisions": 0.08, "Concentration": 0.06},
+        "DC":  {"Positioning": 0.10, "Decisions": 0.08, "Concentration": 0.06},
+        "FB":  {"Positioning": 0.10, "Decisions": 0.08, "Concentration": 0.06},
+        "DM":  {"Decisions": 0.10, "Positioning": 0.08, "Concentration": 0.06},
+        "MC":  {"Decisions": 0.10, "Positioning": 0.08, "Team Work": 0.06},
+        "AMC": {"Decisions": 0.10, "Team Work": 0.08, "Flair": -0.06},
+        "W":   {"Decisions": 0.10, "Team Work": 0.08, "Concentration": 0.06},
+        "ST":  {"Off The Ball": 0.10, "Decisions": 0.08, "Team Work": 0.06}
+    },
+    "keller": {
+        "GK":  {"Rushing Out": 0.10, "Acceleration": 0.08, "Bravery": 0.06},
+        "DC":  {"Pace": 0.10, "Aggression": 0.08, "Work Rate": 0.06},
+        "FB":  {"Work Rate": 0.10, "Pace": 0.08, "Stamina": 0.06},
+        "DM":  {"Work Rate": 0.10, "Aggression": 0.08, "Pace": 0.06},
+        "MC":  {"Stamina": 0.10, "Work Rate": 0.08, "Acceleration": 0.06},
+        "AMC": {"Work Rate": 0.10, "Acceleration": 0.08, "Aggression": 0.06},
+        "W":   {"Pace": 0.10, "Work Rate": 0.08, "Stamina": 0.06},
+        "ST":  {"Work Rate": 0.10, "Pace": 0.08, "Aggression": 0.06}
+    },
+    "duarte": {
+        "GK":  {"Passing": 0.10, "First Touch": 0.08, "Eccentricity": 0.06},
+        "DC":  {"Technique": 0.10, "Vision": 0.08, "Dribbling": 0.06},
+        "FB":  {"Technique": 0.10, "Dribbling": 0.08, "Flair": 0.06},
+        "DM":  {"Vision": 0.10, "Technique": 0.08, "Dribbling": 0.06},
+        "MC":  {"Vision": 0.10, "Dribbling": 0.08, "Technique": 0.06},
+        "AMC": {"Vision": 0.10, "Flair": 0.08, "Dribbling": 0.06},
+        "W":   {"Dribbling": 0.10, "Flair": 0.08, "Vision": 0.06},
+        "ST":  {"Technique": 0.10, "Vision": 0.08, "Flair": 0.06}
+    },
+    "casca": {
+        "GK":  {"Aerial Reach": 0.10, "Concentration": 0.08, "Leadership": 0.06},
+        "DC":  {"Heading": 0.10, "Jumping Reach": 0.08, "Concentration": 0.06},
+        "FB":  {"Jumping Reach": 0.10, "Concentration": 0.08, "Heading": 0.06},
+        "DM":  {"Concentration": 0.10, "Heading": 0.08, "Strength": 0.06},
+        "MC":  {"Team Work": 0.10, "Strength": 0.08, "Heading": 0.06},
+        "AMC": {"Team Work": 0.10, "Work Rate": 0.08, "Strength": 0.06},
+        "W":   {"Team Work": 0.10, "Crossing": 0.08, "Concentration": 0.06},
+        "ST":  {"Heading": 0.10, "Jumping Reach": 0.08, "Team Work": 0.06}
+    }
+}

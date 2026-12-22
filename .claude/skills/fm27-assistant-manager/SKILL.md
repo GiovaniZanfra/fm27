@@ -85,7 +85,8 @@ Examples use Corinthians; swap team and config for the others. Tactic configs ar
 | "pra esse jogo tira peso do l5g" | `--mult 'Last 5 Games=0'` |
 | "roda com ip_weight 0.7" | `--set ip_weight=0.7` |
 | "aumenta o pênalti de idade só pra essa partida" | `--set age_penalty=0.3` (ask the value if he gave none) |
-| "roda sem hiperparâmetros, só atributos" | `--no-mult` |
+| "roda sem hiperparâmetros, só atributos" | `--no-mult` (also drops the manager profile) |
+| "pesa mais as características do técnico" / "tira o perfil do técnico" | `--set manager_weight=2` / `--set manager_weight=0` |
 | "qual export você usou?" | The `export:` line of the run, or `export` in `teams/<config>/run.json` |
 | "tá com pênalti de idade?" / "rodou sem hiperparâmetros?" | The `pesos:` line of the run (no extra command) |
 | "pq X ganha de Y?" / "quanto o flair tira do X?" / "atributo ou peso?" | Same flags as the last run (plus its `--seed` if it sampled) `--no-parse --no-calc --explain X Y` |
@@ -110,14 +111,14 @@ python run_team.py <team> --config <file>.json --by-formation [--no-parse --no-c
   - `--sample F` excludes a random fraction F of the players the load filter would remove. Every `--sample` run prints its seed; report it (`--seed N` reproduces the draw).
   - `--top-load N` excludes the N first-team players with the most minutes in the window and reruns; combine with `--keep-gk`.
 - Per-run config tweaks, in memory only (the file is never rewritten; the run prints an `overrides:` line). Never copy a config with sed for a one-off tweak.
-  - `--set ip_weight=0.7 age_penalty=0.3` (also `age_threshold`, `arabic_penalty`, `fatigue_penalty`, `fatigue_free_minutes`).
+  - `--set ip_weight=0.7 age_penalty=0.3` (also `age_threshold`, `arabic_penalty`, `manager_weight`, `fatigue_penalty`, `fatigue_free_minutes`).
   - `fatigue_penalty=k` takes k points off per 90 minutes played in the Match Load window (last 14 days); goalkeepers are exempt (FM rates their load lower: 360 min is Medium for a keeper). Default 0. It tilts close calls towards rested players and never excludes anyone, so it complements `--load`/`--sample`/`--top-load`, which stay the way to rest players. `fatigue_free_minutes=N` (default 0) ignores the first N of those minutes, so only overload counts (180 = one match a week). Suggested starting point: 0.6 with 180; it is a calibration, not a game value. Both use the Match Load minutes, not the export's `Fatigue` column (empty), and cannot tell recent minutes from old ones.
-  - `--mult 'Last 5 Games=0.1' 'Flair=0'` sets a multiplier; 0 removes it. A name matching no column stops the run.
-  - `--no-mult` clears the config's multipliers first (attributes only), then applies any `--mult`.
-- Every run prints a `pesos:` line with the hyperparameters it actually used (config file, `ip_weight`, age penalty and threshold, fatigue, every multiplier including the zeros). Read it instead of opening the config.
+  - `--mult 'Last 5 Games=0.1'` sets a multiplier; 0 removes it. An attribute passed here is squad-wide (same z in every position) and adds to the manager profile; it does not edit the profile. A name matching no column stops the run.
+  - `--no-mult` clears the config's multipliers and the manager profile first (role scores only), then applies any `--mult`.
+- Every run prints a `pesos:` line with the hyperparameters it actually used (config file, `ip_weight`, age penalty and threshold, fatigue, the manager profile, every multiplier including the zeros). Read it instead of opening the config.
 - Every run writes `teams/<config>/run.json`: export, config file, overrides and effective config, each exclusion with its reason, seed, the command, and `teams_detail` (each slot score of teams 1–2 split into its parts). Team files above the count saved are removed, so the folder matches the last run; the run reports "Salvei N times". Each further team is built from whoever is left, so team files are a depth chart.
 - `--brief` keeps only the `export:` line, the exclusion lines, the `pesos:` line and one table with teams 1 and 2 side by side (`Best1`/`Best2` only when they differ from the slot's role). Use it for every match run.
-- **Why questions: never recompute scores by hand in pandas.** `--explain X Y` prints, after the teams, the parts of each player's slot score: once the adjustments that are the same in every slot (age, fatigue, each multiplier as points with its z), then per slot of the formation the in- and out-of-possession role scores, their blend, `+ ajustes` and the total, with the current T1/T2 holder in the slot title. Two names add a `diferença` column. One name shows every slot he can play. Excluded players are still explained (marked with the reason). `--top POS [N]` ranks the N best available candidates per slot of that position: total, gap to the first (`Δ1º`), blend, age, fatigue, attribute and form multipliers, and where each one is playing. Both are computed by the same function the optimizer ranks on, and the text is also saved in `teams/<config>/explain.txt`. Rerun with the flags of the lineup being discussed (the `run_team_cmd` in `run.json`, with its `--seed`), or the explanation is about a different lineup.
+- **Why questions: never recompute scores by hand in pandas.** `--explain X Y` prints, after the teams, the parts of each player's slot score: once the adjustments that are the same in every slot (age, fatigue, each multiplier as points with its z), then per slot of the formation the in- and out-of-possession role scores, their blend, the manager's attributes for that position (points, with the distance from the position average), `+ ajustes` and the total, with the current T1/T2 holder in the slot title. Two names add a `diferença` column. One name shows every slot he can play. Excluded players are still explained (marked with the reason). `--top POS [N]` ranks the N best available candidates per slot of that position: total, gap to the first (`Δ1º`), blend, age, fatigue, attribute and form multipliers, and where each one is playing. Both are computed by the same function the optimizer ranks on, and the text is also saved in `teams/<config>/explain.txt`. Rerun with the flags of the lineup being discussed (the `run_team_cmd` in `run.json`, with its `--seed`), or the explanation is about a different lineup.
 - The `Score` column is the role score *after* the config's adjustments (age penalty, fatigue penalty, multipliers on z-scores such as `Last 5 Games`, `Transfer Value`, or any attribute name). It is not comparable across configs or with a raw `<Role>_Score`. Multiplier names `Av Rat`, `Last 5 Games`, `Transfer Value`, `Trn Rating` and plain attribute names resolve; `Trn Rat` and `Av. Rating` do not. In a config file a bad key only warns.
 
 Reporting a run: both teams in position order, each line right to left:
@@ -127,8 +128,14 @@ since that is a retraining or role-swap hint.
 
 ### Configs
 
+`"manager": "giovani|keller|duarte|casca"` turns on that manager's profile: 2–3 attributes per
+position group in `fm27/manager_profiles.json`, each worth its weight in slot points per attribute
+point above the average of the squad players eligible for that position. `manager_weight` scales it
+(default 1). Every manager config must have it; keep attributes out of `multipliers`, which now
+holds only form (`Av Rat`, `Last 5 Games`). The table and reasons are in `context/managers.md`.
+
 A config is a list of `{position, role, role_oop}` slots plus `ip_weight`, `age_penalty`,
-`age_threshold` and `multipliers`. Start from `configs/template.json`.
+`age_threshold`, `manager` and `multipliers`. Start from `configs/template.json`.
 Positions are the columns of `positions.csv`: `GK DR DC DL WBR DM WBL MR MC ML AMR AMC AML ST`.
 
 FM27 gives every slot two roles. `role` is the in-possession role and `role_oop` the
