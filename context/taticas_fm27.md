@@ -1,6 +1,6 @@
 # Táticas FM27
 
-Dezoito táticas (três por técnico, mais quatro extras do Giovani, uma do Keller e uma do Casca), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
+Dezenove táticas (três por técnico, mais quatro extras do Giovani, duas do Keller e uma do Casca), montadas dentro das regras de `managers_tactics.md` e da identidade de `managers.md`. Roles, posições e custos conferidos contra `game_data/roles.json`, `game_data/instructions_ui.json` e `game_data/instructions.json`.
 
 **Status:** propostas, ainda sem jogo no save. Viram config (`configs/<time>/<nome>.json`) quando aprovadas.
 
@@ -598,6 +598,60 @@ Complexidade das roles: 14 com bola, 16 sem bola.
 3. **Meio com dois.** Quem passar da primeira linha encontra só o SCM e o PRCM. O `SCM` também está "fora do perfil" no manual (segura, não salta), mas ficou: alguém tem que segurar quando o outro salta.
 
 **Tweaks.** Get Physical contra time técnico (desliga com zagueiro ou volante amarelado). Exploit the Width contra bloco fechado. Swap Wings só pra trocar o duelo dos pontas, porque os dois são IF. Press Aggressively é redundante.
+
+### 2.5 `arrancada`
+
+> *O ponta abre a porta, o meia entra correndo.*
+
+Criada em 23/12/2026 pra usar o Channel Midfielder. Config: `configs/palmeiras/arrancada.json` (mesmos pesos da `matilha.json`).
+
+- **Forma com bola:** `4-3-3 DM Wide`
+- **Forma sem bola:** `4-3-3 DM Wide`
+- **Mentality:** attacking
+- **Linha de roles:** `BPGK/SWK, WB/PRFB, BPCB/SCB, CB/CCB, FB/PRFB, DM/SDM, CM/PRCM, CHM/PRCM, W/TW, W/TW, PO/CF`
+
+| Slot | Com bola | Sem bola | Cx |
+|---|---|---|---|
+| GK | Ball-Playing Goalkeeper | Sweeper Keeper | 2+2 |
+| DL | Full-Back | Pressing Full-Back | 0+2 |
+| DC | Ball-Playing Centre-Back | Stopping Centre-Back | 2+1 |
+| DC | Centre-Back | Covering Centre-Back | 1+1 |
+| DR | Wing-Back | Pressing Full-Back | 0+2 |
+| DM | Defensive Midfielder | Screening Defensive Midfielder | 0+1 |
+| MC (esq) | Channel Midfielder | Pressing Central Midfielder | 1+2 |
+| MC (dir) | Central Midfielder | Pressing Central Midfielder | 0+2 |
+| AML | Winger | Tracking Winger | 0+1 |
+| AMR | Winger | Tracking Winger | 0+1 |
+| ST | Poacher | Centre Forward | 1+0 |
+
+Complexidade das roles: 7 com bola, 15 sem bola.
+
+**Com bola.** À esquerda o Winger abre o campo, o Channel Midfielder arranca no corredor entre lateral e zagueiro, e o Full-Back fica. À direita é o Wing-Back que passa pelo Winger, e o Central Midfielder dá o equilíbrio. O Poacher prende os zagueiros por dentro. Os pontas não são `IF` e o ST não é `CHF` porque os dois cairiam no corredor do CHM.
+
+**Sem bola.** Mesma forma, sem troca de slot. O Poacher aperta os zagueiros, os pontas acompanham os laterais, os dois Pressing CM saltam nos meias e o Screening DM fecha atrás deles.
+
+**Team instructions**
+
+| Fase | Instruções | Custo |
+|---|---|---|
+| Com bola | Passing Directness: More Direct (1) · Pass Reception: Pass Into Space (1) · Build-up Strategy: Bypass Press (0) · Tempo: Higher (1) · Attacking Width: Wider (1) · Dribbling: Encourage (2) · Patience: Hit Early Crosses (1) · Crossing Style: Low Crosses (1) · Supporting Runs: Right Overlap (1) · Attacking Transition: Counter-Attack (2) · GK Distribution Speed: Distribute Quickly (2) · GK Distribution Target: Flanks (1) | 14 |
+| Sem bola | Line of Engagement: High Press (2) · Defensive Line: Higher (2) · Defensive Line Behaviour: Step Up (0) · Trigger Press: Much More Often (3) · Defensive Transition: Counter-Press (3) · Pressing Trap: Trap Outside (0) · Tackling: Get Stuck In (1) · Prevent Short GK Distribution: Yes (1) | 12 |
+| **Total** | | **26** |
+
+**Player instructions**
+
+- ST (PO): Pressing Intensity: Higher (2) — está sozinho na primeira linha
+- DM (DM): Positioning: Hold Position (1) — único volante
+
+**Quando usar.** Contra bloco médio ou baixo, de time do mesmo nível ou mais fraco. Contra quem sai jogando com dois zagueiros, `avalanche`. Contra time grande, `tocaia`. Perdendo, `vertigem`. Segurando vitória, os ajustes do manual (2.4). Contra time bem mais fraco dá pra trocar o CM por um segundo `CHM/PRCM`.
+
+**Atenção.** Sem amostra.
+
+1. **Primeira linha com um só.** O princípio do Keller (manual 2.1) pede dois pressionando; aqui o Poacher está sozinho e depende dos pontas.
+2. **Volante único.** Se o contra-ataque passar pelo meio, a primeira correção é o lateral direito de `WB` pra `FB`, não o CM.
+3. **Bola nas costas:** Defensive Line desce de Higher pra Standard, como na `matilha`.
+
+**Tweaks.** Exploit the Width contra bloco fechado. Get Physical contra time técnico (desliga com zagueiro ou volante amarelado). Press Aggressively é redundante. Swap Wings só pra trocar o duelo: os dois são W.
 
 ---
 
